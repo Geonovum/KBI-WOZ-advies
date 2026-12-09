@@ -11,6 +11,8 @@ Consultatieversie (2 september 2026): https://docs.geostandaarden.nl/kbi/cv-hr-w
 
 Werkversie: https://geonovum.github.io/KBI-WOZ-advies/
 
+Demonstrator: https://geonovum.github.io/KBI-WOZ-advies/demonstrator/
+
 ## Over dit document
 
 De huidige gegevensaanlevering aan de LV-WOZ is gebaseerd op StUF en ebMS2. Dit document analyseert
@@ -19,6 +21,15 @@ ontwerpuitgangspunten en aanbevelingen voor een REST-gebaseerde architectuur.
 
 De analyse richt zich op het koppelvlak tussen gemeenten (als bronhouders) en de landelijke
 voorziening. De bevindingen zijn breder toepasbaar op registraties die dezelfde transitie doormaken.
+
+## Demonstrator
+
+De [demonstrator](https://geonovum.github.io/KBI-WOZ-advies/demonstrator/) maakt het advies
+zichtbaar voor stakeholders zoals leveranciers, bronhouders en afnemers. Het zijn klikbare
+wireframes met vier concepten die het verschil tussen huidig en nieuw laten zien: de keten stap voor
+stap, het scherm van de WOZ-applicatie, de stapel en projecties bij de LV, en welke taak bij welke
+partij ligt. De demonstrator is bedoeld ter bespreking en legt zelf geen keuzes vast. De bron staat
+in [demonstrator/index.html](demonstrator/index.html).
 
 ## Consultatie
 
