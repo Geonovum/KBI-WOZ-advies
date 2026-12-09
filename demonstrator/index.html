@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demonstrator LV-WOZ</title>
+<meta name="description" content="Klikbare wireframes bij het implementatie-advies modernisering gegevensaanlevering LV-WOZ: vier concepten die het verschil tussen huidig en nieuw laten zien.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE werkdocument voor een werkgroep: verzorgd, rustig, zakelijk
+   IDEA een productscherm dat het advies laat werken, geen poster
+   PICTURE per concept het werkende ding zelf: keten, applicatiescherm, stapel, verschuivingsmatrix
+   COLOUR koel grijs papier, witte kaarten, één indigo voor "nieuw"; status in groen, amber, rood
+   TYPE Inter, strak gespatieerd; cijfers tabulair
+   LAYOUT glazen kop met tabs; per concept eyebrow, titel, balansstrook, dan het werkende ding over de volle breedte */
+:root{color-scheme:light dark;
+--page:light-dark(#f4f5f8,#0c0e13);--card:light-dark(#ffffff,#151821);--ink:light-dark(#0f1424,#ecEEf3);--mute:light-dark(#5d6577,#9ba3b4);
+--line:light-dark(#e4e7ed,#252a35);--line2:light-dark(#cfd5df,#363c4a);--soft:light-dark(#eff1f5,#1b1f29);
+--new:light-dark(#3b5bdb,#8ea4ff);--new2:light-dark(#7048e8,#b197fc);--newsoft:light-dark(#eef2ff,#1a2040);--newink:light-dark(#ffffff,#0c0e13);
+--ok:light-dark(#18794e,#63d39c);--oksoft:light-dark(#e9f7ef,#11291d);--wait:light-dark(#a05a00,#f3c063);--waitsoft:light-dark(#fff6e3,#2d2410);
+--err:light-dark(#c92a2a,#ff8f87);--errsoft:light-dark(#fff0ef,#341917);
+--shc:light-dark(rgba(15,20,36,.07),rgba(0,0,0,.45));--shc2:light-dark(rgba(15,20,36,.12),rgba(0,0,0,.6));
+--sh:0 1px 2px var(--shc),0 2px 8px -2px var(--shc);--sh2:0 2px 4px var(--shc),0 12px 28px -8px var(--shc2);
+--pbh:light-dark(#0b7285,#66d9e8);--plv:light-dark(#6741d9,#b197fc);--plg:light-dark(#6c757d,#adb5bd);--paf:light-dark(#d9480f,#ffa94d);
+--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M0 5h15V1l5 5-5 5V7H0z'/%3E%3C/svg%3E");
+--r:16px;--hh:112px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:var(--hh)}
+body{background:var(--page);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;overflow-x:clip;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+/* kop */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--page) 82%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--page);z-index:6}
+.topin{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:12px 10px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-.01em}
+.brand svg{flex:none}
+.stamp{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--wait);background:var(--waitsoft);padding:4px 10px;border-radius:999px}
+.stamp::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;width:100%;scrollbar-width:none;margin-top:2px}
+nav.tabs a{flex:none;display:inline-flex;align-items:center;text-decoration:none;color:var(--mute);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500;transition:background .2s,color .2s}
+nav.tabs a:hover{color:var(--ink);background:var(--soft)}
+nav.tabs a[aria-current=page]{color:var(--new);background:var(--newsoft);font-weight:600}
+nav.tabs b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--soft);color:var(--mute);font-size:11px;margin-right:8px;font-weight:700}
+nav.tabs a[aria-current=page] b{background:var(--new);color:var(--newink)}
+/* typografie */
+main section{padding-block:40px 56px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--new);margin:0 0 10px}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.06;letter-spacing:-.035em;margin:0 0 14px;font-weight:750;max-width:24ch}
+h2{font-size:22px;line-height:1.2;margin:52px 0 16px;letter-spacing:-.02em;font-weight:700}
+h3{font-size:16px;margin:0 0 6px;letter-spacing:-.01em;font-weight:650}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:18px;line-height:1.55;color:var(--mute);max-width:66ch}
+.small{font-size:14px;color:var(--mute)}
+.note{font-size:14px;line-height:1.5;color:var(--mute);border-left:2px solid var(--line2);padding-left:12px}
+/* oppervlakken */
+.box{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--card);box-shadow:var(--sh)}
+.hatch{border-top:3px solid var(--wait)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tag{display:inline-flex;align-items:center;font-size:11.5px;line-height:1;padding:5px 8px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap;font-weight:600;letter-spacing:.01em}
+.tag.new{background:var(--newsoft);color:var(--new)}
+.tag.gone{text-decoration:line-through;background:var(--errsoft);color:var(--err)}
+.tag.keep{background:var(--soft);color:var(--ink)}
+.tag.open{background:var(--waitsoft);color:var(--wait)}
+.tag.r{background:transparent;border:1px solid var(--line2);padding:4px 7px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+thead th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-bottom:1px solid var(--line2)}
+tbody th{color:var(--mute);font-weight:600;font-size:14px;white-space:nowrap}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:8px 16px;cursor:pointer;min-height:42px;font-weight:550;box-shadow:0 1px 2px var(--shc);transition:border-color .15s,background .15s,transform .1s}
+button:hover:not(:disabled){border-color:var(--mute)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.4;cursor:default;box-shadow:none}
+button:focus-visible,nav.tabs a:focus-visible,.cell:focus-visible,.tl li:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--new);outline-offset:2px}
+button.primary{border-color:transparent;background:var(--new);color:var(--newink)}
+button.primary:hover:not(:disabled){border-color:transparent;filter:brightness(1.08)}
+/* bediening */
+.controls{display:flex;flex-wrap:wrap;gap:16px 28px;margin:26px 0 18px}
+.ctl{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);max-width:100%}
+.lab{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:3px;padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:13px;width:fit-content;max-width:100%}
+.seg button{border:0;border-radius:9px;background:transparent;box-shadow:none;min-height:36px;padding:6px 14px;font-size:14px;font-weight:550;color:var(--mute)}
+.seg button:hover:not([aria-pressed=true]){color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px var(--shc2),0 0 0 1px var(--line)}
+.banner{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 18px;background:var(--newsoft);border:1px solid color-mix(in srgb,var(--new) 22%,transparent);border-radius:14px;margin-bottom:22px;font-size:15px}
+.banner strong{font-size:15px;color:var(--new);font-weight:700}
+.banner.cur{background:var(--card);border-color:var(--line)}
+.banner.cur strong{color:var(--ink)}
+/* balans */
+.balans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 8px}
+.balans div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 12px;align-content:start;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:1.5;color:var(--mute)}
+.balans svg{grid-row:span 2;width:34px;height:34px;padding:8px;border-radius:10px}
+.balans div:nth-child(1) svg{background:var(--oksoft);color:var(--ok)}
+.balans div:nth-child(2) svg{background:var(--waitsoft);color:var(--wait)}
+.balans div:nth-child(3) svg{background:var(--newsoft);color:var(--new)}
+.balans b{display:block;font-size:14px;color:var(--ink);font-weight:650}
+.notice{display:flex;gap:6px 12px;align-items:baseline;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:12px;padding:12px 16px;font-size:15px;margin:22px 0 0;max-width:900px}
+/* overzicht */
+.matrix{display:grid;grid-template-columns:minmax(104px,.55fr) repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.matrix .hd{font-size:12.5px;font-weight:600;color:var(--mute);align-self:end;padding:4px 2px;line-height:1.35}
+.matrix .hd.row{align-self:center}
+.cell{border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;background:var(--card);text-align:left;display:grid;gap:6px;align-content:start;min-height:120px;box-shadow:var(--sh);transition:transform .18s,box-shadow .18s,border-color .18s;font-weight:400}
+.cell:hover{border-color:var(--line2);box-shadow:var(--sh2);transform:translateY(-2px)}
+.cell strong{font-size:16px;letter-spacing:-.01em}
+.cell span{font-size:13.5px;color:var(--mute);line-height:1.45}
+.cell.goal{border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--new),var(--new2)) border-box}
+.cell.goal strong{color:var(--new)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:4px}
+.card{display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;text-decoration:none;color:inherit;padding:14px 14px 18px;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.card h3{margin:4px 2px 0}
+.card p{font-size:14px;color:var(--mute);margin:0 2px;line-height:1.5}
+.thumb{height:104px;border-radius:10px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--soft),var(--newsoft))}
+.thumb i{position:absolute;display:block;border-radius:5px;background:var(--card);box-shadow:0 1px 2px var(--shc2)}
+.thumb i.n{background:var(--new);box-shadow:none;opacity:.85}
+.thumb i.x{background:transparent;box-shadow:none;border:1.5px dashed var(--line2)}
+.card .go{font-size:14px;font-weight:600;color:var(--new);margin:0 2px}
+.card .go::after{content:" \2192";transition:margin .18s}
+.card:hover .go::after{margin-left:4px}
+.qs{counter-reset:q;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qs li{counter-increment:q;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.qs li::before{content:counter(q);display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--newsoft);color:var(--new);font-weight:700;font-size:13px}
+.qs strong{font-weight:650}
+.qs p{margin:3px 0 0;color:var(--mute);font-size:14px;line-height:1.5}
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 22px}
+.gloss div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.gloss div:nth-last-child(-n+2){border-bottom:0}
+.gloss dt{font-weight:650}
+.gloss dd{margin:0;color:var(--mute)}
+/* keten */
+.chain{--g:22px;display:grid;gap:var(--g);margin:4px 0 12px}
+.zone{position:relative;border-radius:18px;padding:10px;background:color-mix(in srgb,var(--zc) 7%,transparent);border:1px solid color-mix(in srgb,var(--zc) 28%,transparent)}
+.zone .zl{display:flex;gap:8px;align-items:center;height:28px;margin-bottom:8px;padding:0 6px;white-space:nowrap;overflow:hidden}
+.zone .zl b{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--zc);font-weight:750;flex:none}
+.zone .zl b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;background:var(--zc);margin-right:7px;vertical-align:0}
+.zone .zl span{font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.zs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--g)}
+.zone:not(:last-child)::after{content:"";position:absolute;top:calc(50% + 18px);right:calc(-1 * var(--g) + 1px);width:calc(var(--g) - 2px);height:12px;margin-top:-6px;background:var(--line2);-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
+.z-bh{--zc:var(--pbh)}.z-lv{--zc:var(--plv)}.z-lg{--zc:var(--plg)}.z-af{--zc:var(--paf)}
+.st{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px 12px;min-height:108px;background:var(--card);box-shadow:var(--sh);transition:border-color .3s,background .3s,box-shadow .3s,transform .3s}
+.st:not(:last-child)::after{content:"";position:absolute;top:50%;right:calc(-1 * var(--g) + 1px);width:calc(var(--g) - 2px);height:12px;margin-top:-6px;background:var(--line2);-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
+.st .nm{font-weight:650;font-size:14.5px;line-height:1.25;letter-spacing:-.01em}
+.st .sb{overflow-wrap:break-word;hyphens:auto;font-size:12.5px;color:var(--mute);margin-top:5px;line-height:1.35}
+.st.ghost{border-style:dashed;border-color:var(--line2);background:transparent;box-shadow:none}
+.st.ghost .nm{text-decoration:line-through;color:var(--mute)}
+.st.ghost .sb{color:var(--new);font-weight:550}
+.st.done{border-color:var(--line2)}
+.st.done .nm::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mute);margin-right:7px;vertical-align:2px;opacity:.6}
+.st.on{border-color:var(--new);background:var(--newsoft);box-shadow:0 0 0 4px color-mix(in srgb,var(--new) 18%,transparent),var(--sh2);transform:translateY(-3px)}
+.st.on.err{border-color:var(--err);background:var(--errsoft);box-shadow:0 0 0 4px color-mix(in srgb,var(--err) 18%,transparent),var(--sh2)}
+.st.on.wait{border-color:var(--wait);background:var(--waitsoft);box-shadow:0 0 0 4px color-mix(in srgb,var(--wait) 20%,transparent),var(--sh2)}
+.st.on.ok{border-color:var(--ok);background:var(--oksoft);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 18%,transparent),var(--sh2)}
+.dot{position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;background:var(--new);border:3px solid var(--card)}
+.st.err .dot{background:var(--err)}.st.wait .dot{background:var(--wait)}.st.ok .dot{background:var(--ok)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:4px 0 22px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--new)}
+.agrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+.now{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;min-height:168px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.now::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--new)}
+.now.ok::before{background:var(--ok)}.now.err::before{background:var(--err)}.now.wait::before{background:var(--wait)}
+.now .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12.5px;color:var(--mute)}
+.now .meta>span:first-child{font-weight:600}
+.now .meta b{color:var(--ink);font-weight:600;background:var(--soft);padding:2px 8px;border-radius:6px}
+.now .ti{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.2}
+.now.ok .ti{color:var(--ok)}.now.err .ti{color:var(--err)}.now.wait .ti{color:var(--wait)}
+.now p{margin:0;max-width:64ch;line-height:1.6}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 22px}
+.player .count{font-size:13px;color:var(--mute);margin-left:6px;font-weight:550}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:7px 10px 7px 26px;cursor:pointer;font-size:14.5px;display:flex;gap:12px;align-items:baseline;border-radius:9px;transition:background .15s}
+.tl li:hover{background:var(--card)}
+.tl li::before{content:"";position:absolute;left:0;top:13px;width:12px;height:12px;border-radius:50%;background:var(--page);border:2px solid var(--line2);box-sizing:border-box}
+.tl li.past::before{background:var(--mute);border-color:var(--mute)}
+.tl li.cur{font-weight:650;background:var(--card);box-shadow:var(--sh)}
+.tl li.cur::before{background:var(--new);border-color:var(--new);box-shadow:0 0 0 4px var(--newsoft)}
+.tl li.k-err.cur::before,.tl li.k-err.past::before{background:var(--err);border-color:var(--err)}
+.tl li.k-wait.cur::before,.tl li.k-wait.past::before{background:var(--wait);border-color:var(--wait)}
+.tl li.k-ok.cur::before,.tl li.k-ok.past::before{background:var(--ok);border-color:var(--ok)}
+.tl li.future{color:var(--mute)}
+.tl .tm{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;width:96px;font-weight:500}
+.facts h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin-bottom:14px}
+.facts dl{margin:0;display:grid;gap:0}
+.facts dl>div{padding:11px 0;border-top:1px solid var(--line)}
+.facts dt{font-size:12.5px;color:var(--mute);margin-bottom:2px}
+.facts dd{margin:0;font-weight:600;line-height:1.4;font-size:15px}
+/* leverancier */
+.app{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);display:grid;grid-template-rows:auto 1fr;box-shadow:var(--sh2)}
+.app .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--soft);font-size:13px;color:var(--mute)}
+.app .bar b{font-size:14.5px;color:var(--ink);display:inline-flex;align-items:center;gap:10px}
+.app .bar b::before{content:"";width:34px;height:10px;flex:none;background:radial-gradient(circle,var(--line2) 4px,transparent 4.5px) 0 0/12px 10px repeat-x}
+.app .body{padding:6px 16px 16px;display:grid;grid-template-rows:auto 1fr}
+.app table{font-size:13.5px}
+.app td,.app th{padding:10px 8px}
+.app td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.status{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:12.5px;padding:3px 9px 3px 8px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.s-ok{color:var(--ok);background:var(--oksoft)}
+.s-err{color:var(--err);background:var(--errsoft)}
+.s-wait{color:var(--wait);background:var(--waitsoft)}
+.s-note{color:var(--new);background:var(--newsoft)}
+tr.focus td{background:color-mix(in srgb,var(--new) 5%,transparent)}
+tr.focus td:first-child{box-shadow:inset 3px 0 0 var(--new);color:var(--ink);font-weight:600}
+.detail{margin-top:12px;padding:12px 14px;background:var(--soft);border-radius:10px;font-size:13.5px;line-height:1.5}
+.slider{display:grid;gap:6px;margin:6px 0 22px;max-width:720px}
+input[type=range]{width:100%;accent-color:var(--new);height:32px;margin:0}
+.ticks{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ticks span{white-space:nowrap}
+pre{margin:0;font:12.5px/1.6 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f1424;color:#d7dcea;border-radius:14px;padding:16px 18px;overflow-x:auto;box-shadow:var(--sh2)}
+.build{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.build li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:6px 12px;align-items:baseline;font-size:14.5px;padding:9px 0;border-bottom:1px solid var(--line)}
+.build li:last-child{border-bottom:0}
+.build li>.tag:first-child{justify-content:center}
+.build li .x{grid-column:2;display:flex;flex-wrap:wrap;gap:5px}
+/* stapel */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.stack{display:grid;gap:10px}
+.lev{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;background:var(--card);box-shadow:var(--sh);transition:opacity .3s,border-color .3s,box-shadow .3s,transform .3s}
+.lev .ty{font-weight:650}
+.lev .wa{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lev .rg{font-size:12.5px;color:var(--mute);grid-column:1/-1;line-height:1.45}
+.lev.later{opacity:.38;border-style:dashed;box-shadow:none;background:transparent}
+.lev.counts{border-color:var(--new);box-shadow:0 0 0 4px color-mix(in srgb,var(--new) 16%,transparent),var(--sh2);transform:translateX(-4px)}
+.lev.counts .wa{color:var(--new)}
+.lev.corr .ty::after{content:"correctie";margin-left:8px;font-size:11px;font-weight:600;padding:3px 7px;border-radius:999px;background:var(--newsoft);color:var(--new);vertical-align:1px}
+.ghoststack{border:1px dashed var(--line2);border-radius:12px;padding:10px 14px;color:var(--mute);font-size:13.5px}
+.answer{background:var(--newsoft);padding:16px 18px;border-radius:12px;border:1px solid color-mix(in srgb,var(--new) 20%,transparent);font-size:14.5px}
+.answer.no{background:var(--errsoft);border-color:color-mix(in srgb,var(--err) 20%,transparent)}
+.answer.neutral{background:var(--soft);border-color:var(--line)}
+.answer .big{font-size:32px;font-weight:750;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--new);line-height:1.15;margin:4px 0}
+.answer .sub{font-size:13.5px;color:var(--mute);line-height:1.5}
+.inbox{display:grid;gap:8px}
+.msg{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;background:var(--card)}
+.msg b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:2px}
+/* verschuiving */
+.shift{display:grid;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0 18px 6px;box-shadow:var(--sh)}
+.srow{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,2.4fr);gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.srow.head{border-bottom:1px solid var(--line2);align-items:end;position:sticky;top:var(--hh);background:var(--card);z-index:2;padding-top:14px}
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:8px}
+.bands span{grid-column:span var(--s,1);text-align:center;font-size:11px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--zc);background:color-mix(in srgb,var(--zc) 12%,transparent);border-radius:7px;padding:5px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);text-align:center;gap:4px}
+.slots span.off{font-style:italic;opacity:.7;text-transform:none;letter-spacing:0}
+.track{position:relative;height:46px;border-radius:10px;background:linear-gradient(90deg,transparent calc(25% - .5px),var(--line) calc(25% - .5px) calc(25% + .5px),transparent calc(25% + .5px) calc(50% - .5px),var(--line) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px) calc(75% - .5px),var(--line) calc(75% - .5px) calc(75% + .5px),transparent calc(75% + .5px)),linear-gradient(90deg,color-mix(in srgb,var(--pbh) 6%,transparent) 0 50%,color-mix(in srgb,var(--plv) 6%,transparent) 50% 75%,color-mix(in srgb,var(--paf) 7%,transparent) 75%)}
+.chip{position:absolute;top:6px;min-height:34px;left:calc(var(--i) * 25% + 4px);width:calc(25% - 8px);border:1px solid var(--line2);border-radius:9px;background:var(--card);font-size:12.5px;font-weight:550;display:grid;place-items:center;text-align:center;line-height:1.15;padding:3px 6px;box-shadow:0 1px 2px var(--shc);transition:left .7s cubic-bezier(.3,.8,.2,1),opacity .4s,border-color .4s,background .4s}
+.chip.moved{border-color:var(--new);background:var(--new);color:var(--newink);font-weight:650;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--new) 60%,transparent)}
+.chip.from{opacity:.55;border-style:dashed;font-weight:500;color:var(--mute);background:transparent;box-shadow:none;transition:none}
+.chip.reshaped{border-color:var(--new);background:var(--newsoft);color:var(--new);font-weight:650}
+.chip.gone{opacity:.5;border-style:dashed;text-decoration:line-through;background:transparent;box-shadow:none}
+.srow .tn{font-weight:650;font-size:14.5px;line-height:1.3}
+.srow .nt{font-size:12.5px;color:var(--mute);font-weight:400;display:block;margin-top:4px;line-height:1.45}
+.ax{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);background:var(--soft);border-radius:5px;padding:2px 6px;margin-left:8px;white-space:nowrap;vertical-align:1px}
+.keys{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--mute);margin:4px 0 6px}
+.keys span{display:inline-flex;gap:8px;align-items:center}
+.keys i{display:inline-block;width:26px;height:14px;border-radius:5px;border:1px solid var(--line2);background:var(--card)}
+.keys i.m{border-color:var(--new);background:var(--new)}
+.keys i.r{border-color:var(--new);background:var(--newsoft)}
+.keys i.f{border-style:dashed;background:transparent}
+.cards5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.cards5 .box{padding:18px}
+.cards5 p{font-size:14px;margin:0;color:var(--mute);line-height:1.5}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{text-decoration:none;color:var(--new);font-size:14.5px;font-weight:600;padding:8px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.pager a:first-child::before{content:"\2190  "}
+.pager a:last-child::after{content:"  \2192"}
+.pager a:hover{border-color:var(--new)}
+code{font:500 .9em "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);color:var(--ink);padding:1px 5px;border-radius:5px}
+.small a{color:var(--new);text-decoration-thickness:1px;text-underline-offset:2px}
+.ref{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--mute);text-decoration:none;white-space:nowrap;transition:border-color .15s,color .15s}
+.ref::after{content:"\2197";font-size:10px;opacity:.7}
+.ref:hover{border-color:var(--new);color:var(--new)}
+.ref.ref-concept{border-style:dashed;border-color:var(--wait);color:var(--wait)}
+.ref.ref-advies{background:var(--soft);border-color:transparent}
+.refs{display:inline-flex;flex-wrap:wrap;gap:5px;vertical-align:middle;max-width:100%}
+.refs:empty{display:none}
+dd .refs,.small .refs,.nt .refs,.build .refs{margin-left:4px}
+.refrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:12px;font-weight:600;color:var(--mute)}
+.banner .refs{margin-left:auto}
+.srctab td:first-child{white-space:nowrap}
+.srctab .st-concept{color:var(--wait);font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:24px 36px;font-size:13px;color:var(--mute)}
+@media (max-width:1100px){.cards5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.qs,.gloss{grid-template-columns:minmax(0,1fr)}.gloss div:nth-last-child(2){border-bottom:1px solid var(--line)}}
+@media (max-width:900px){.chain{grid-template-columns:minmax(0,1fr)!important}.zone:not(:last-child)::after{top:auto;bottom:calc(-1 * var(--g) + 1px);right:auto;left:50%;width:12px;height:calc(var(--g) - 2px);margin:0 0 0 -6px;-webkit-mask:none;mask:none;background:linear-gradient(var(--line2),var(--line2)) center/2px 100% no-repeat}.agrid,.cgrid{grid-template-columns:minmax(0,1fr)}.balans{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){header.top{position:static}:root{--hh:0px}.stamp{display:none}main section{padding-block:28px 44px}.grid2,.cards,.cards5{grid-template-columns:minmax(0,1fr)}.chain{--g:16px}.zs{grid-template-columns:minmax(0,1fr)}.st{min-height:0;padding:11px 12px}.st::after{display:none}.st:not(:last-child)::before{content:"";position:absolute;left:50%;bottom:-15px;height:14px;border-left:2px solid var(--line2)}.st.on{transform:none}.shift{padding:0 12px 4px}.srow{grid-template-columns:minmax(0,1fr)}.srow.head>div:first-child{display:none}.slots{font-size:10px;letter-spacing:0}.chip{font-size:11.5px;left:calc(var(--i) * 25% + 2px);width:calc(25% - 4px);padding:2px 3px}.matrix{grid-template-columns:repeat(2,minmax(0,1fr))}.matrix .hd.row{grid-column:1/-1;padding-top:8px}.matrix .corner{display:none}.gloss{padding:4px 16px}.gloss div{grid-template-columns:minmax(0,1fr);gap:2px}.seg{width:100%}.seg button{flex:1 1 auto}.tl .tm{width:76px}table{font-size:13px}th,td{padding:8px 6px}.box{padding:16px}.lev.counts{transform:none}}
+@media (prefers-reduced-motion:reduce){.chip,.st,.lev,.cell,.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap topin">
+    <span class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--new)"/><rect x="6" y="15" width="14" height="4" rx="1.5" fill="var(--newink)"/><rect x="6" y="10" width="14" height="4" rx="1.5" fill="var(--newink)" opacity=".7"/><rect x="6" y="5" width="14" height="4" rx="1.5" fill="var(--newink)" opacity=".4"/></svg>Demonstrator modernisering LV-WOZ</span>
+    <span class="stamp">Wireframe ter bespreking</span>
+    <nav class="tabs" aria-label="Concepten">
+      <a href="#overzicht">Overzicht</a>
+      <a href="#keten"><b>A</b>Keten</a>
+      <a href="#leverancier"><b>B</b>Leveranciersblik</a>
+      <a href="#stapel"><b>C</b>Stapel en projecties</a>
+      <a href="#verschuiving"><b>D</b>Wie doet wat</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ OVERZICHT ============ -->
+<section id="v-overzicht" class="wrap">
+  <p class="eyebrow">Implementatie-advies LV-WOZ</p>
+  <h1>Vier manieren om het verschil tussen huidig en nieuw te laten zien</h1>
+  <p class="lede">Vier alternatieve demonstratorconcepten voor het advies over de gegevensaanlevering aan de LV-WOZ. Elk concept is klikbaar, maar het zijn wireframes: de vraag aan de werkgroep is welke vorm we verder uitwerken, niet hoe het eruit moet zien.</p>
+  <div class="notice"><strong>Advies, geen besluit.</strong><span>Het advies is een bouwsteen voor het vervolg. Planning, financiering en de uitwerking van de standaard zijn nog niet bepaald.</span></div>
+  <div class="balans" data-balans></div>
+
+  <h2>Het advies kent twee losse assen</h2>
+  <div class="grid2">
+    <div>
+      <p>De twee uitgewerkte richtingen staan los van elkaar en zijn elk apart in te voeren. Concepten A en D laten beide assen apart schakelen; vraag 3 hieronder gaat over de vraag of dat in de demonstrator nodig is. Klik op een vak om het in concept A te openen.</p>
+      <p>De inhoudsas rust op de wet: die spreekt van leveren en overeenstemmen. "Conforme kopie" is een ontwerpinvulling, geen wettelijke eis, en een herformulering vraagt geen wetswijziging.</p>
+      <p class="note">ebMS3/AS4 zit in dezelfde kolom als ebMS2: een onderhoudstransitie, de MSH blijft. Over adoptie binnen Digikoppeling is nog geen besluit.</p>
+    </div>
+    <div class="matrix" id="matrix">
+      <div class="hd corner"></div>
+      <div class="hd">Transport: asynchroon via MSH<br>(ebMS2, of ebMS3/AS4)</div>
+      <div class="hd">Transport: synchroon REST<br>(richting 2)</div>
+      <div class="hd row">Inhoud: conforme kopie</div>
+      <button class="cell" data-t="ebms2" data-c="ck"><strong>Huidig</strong><span>StUF, oud en nieuw in wijzigingen, afkeur vooraf, MSH aan beide kanten</span></button>
+      <button class="cell" data-t="rest" data-c="ck"><strong>Alleen richting 2</strong><span>Directe aanroep, direct antwoord; historiemodel ongewijzigd</span></button>
+      <div class="hd row">Inhoud: leveren en overeenstemmen (richting 1)</div>
+      <button class="cell" data-t="ebms2" data-c="lo"><strong>Alleen richting 1</strong><span>Stapel en projecties, over de bestaande asynchrone keten</span></button>
+      <button class="cell goal" data-t="rest" data-c="lo"><strong>Lijn van het advies</strong><span>REST-koppelvlak plus gedeelde afspraken. Voorwaarde: gezamenlijke standaardisatie en dezelfde keuze bij andere landelijke voorzieningen</span></button>
+    </div>
+  </div>
+
+  <h2>De vier concepten</h2>
+  <div class="cards">
+    <a class="card box" href="#keten">
+      <div class="thumb"><i style="left:6%;top:36%;width:14%;height:28%"></i><i class="x" style="left:23%;top:36%;width:14%;height:28%"></i><i class="x" style="left:40%;top:36%;width:14%;height:28%"></i><i class="n" style="left:57%;top:36%;width:14%;height:28%"></i><i style="left:74%;top:36%;width:9%;height:28%"></i><i style="left:86%;top:36%;width:9%;height:28%"></i></div>
+      <h3>A. Keten, stap voor stap</h3>
+      <p>Eén levering reist door de keten. Schakel transport en inhoud los en zie welke schakels vervallen, waar een fout terechtkomt en wat er bij wie komt te liggen.</p>
+      <span class="go">Openen</span>
+    </a>
+    <a class="card box" href="#leverancier">
+      <div class="thumb"><i style="left:5%;top:12%;width:42%;height:76%"></i><i class="n" style="left:53%;top:12%;width:42%;height:76%"></i><i style="left:9%;top:30%;width:34%;height:8%;border-width:1px"></i><i class="n" style="left:57%;top:30%;width:34%;height:8%;border-width:1px"></i></div>
+      <h3>B. Leveranciersblik</h3>
+      <p>Het scherm van de WOZ-applicatie, huidig en nieuw naast elkaar. Schuif door de tijd en zie wanneer de bronhouder zekerheid heeft. Met bouwlijst per richting.</p>
+      <span class="go">Openen</span>
+    </a>
+    <a class="card box" href="#stapel">
+      <div class="thumb"><i style="left:6%;top:16%;width:36%;height:68%"></i><i class="n" style="left:52%;top:62%;width:42%;height:16%"></i><i class="n" style="left:52%;top:42%;width:42%;height:16%"></i><i class="x" style="left:52%;top:22%;width:42%;height:16%"></i></div>
+      <h3>C. Stapel en projecties</h3>
+      <p>Eén WOZ-object door het jaar. Vraag "wat wist de LV op dag T?" en zie wat de LV en de afnemer nu en straks kunnen beantwoorden.</p>
+      <span class="go">Openen</span>
+    </a>
+    <a class="card box" href="#verschuiving">
+      <div class="thumb"><i style="left:6%;top:14%;width:20%;height:14%"></i><i class="n" style="left:30%;top:42%;width:20%;height:14%"></i><i style="left:54%;top:70%;width:20%;height:14%"></i><i class="x" style="left:54%;top:14%;width:20%;height:14%"></i></div>
+      <h3>D. Wie doet wat</h3>
+      <p>Taken als blokjes in kolommen per partij. Schakel en zie ze verschuiven naar applicatie, LV of afnemer, inclusief de nieuwe last bij de LV.</p>
+      <span class="go">Openen</span>
+    </a>
+  </div>
+
+  <h2>Naast elkaar</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th></th><th>A. Keten</th><th>B. Leveranciersblik</th><th>C. Stapel en projecties</th><th>D. Wie doet wat</th></tr></thead>
+      <tbody>
+        <tr><th>Vertelt vooral</th><td>Welke schakels vervallen en waar een fout terechtkomt</td><td>Wat de applicatie ziet en wat de leverancier moet bouwen</td><td>Hoe de LV vastlegt en wat afnemers terugkrijgen</td><td>Welke taken van wie naar wie verschuiven</td></tr>
+        <tr><th>Sterkste as</th><td>Beide, transport het duidelijkst</td><td>Transport en bouwlast</td><td>Inhoud</td><td>Beide</td></tr>
+        <tr><th>Zwakker in</th><td>Technisch; historiemodel blijft abstract</td><td>Bundelt beide richtingen; afnemers- en LV-kant ontbreken</td><td>MSH en transport komen niet voor</td><td>Geen concreet verhaal, vraagt toelichting</td></tr>
+        <tr><th>Past bij</th><td>Leveranciers, architecten</td><td>Leveranciers, bronhouders</td><td>Afnemers, Kadaster</td><td>Werkgroep, bestuur</td></tr>
+        <tr><th>Interactie</th><td>Stappen plus schakelaars</td><td>Tijdschuif plus scenario</td><td>Tijdschuif plus afnemerkeuze</td><td>Schakelaars</td></tr>
+        <tr><th>Uitwerklast</th><td>Midden</td><td>Midden</td><td>Hoog: historiemodel moet kloppen</td><td>Laag</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Vragen voor de werkgroep</h2>
+  <ol class="qs">
+    <li><div><strong>Welk concept wordt de basis?</strong><p>Eén concept, of een combinatie: één rode draad met de andere als verdieping per doelgroep.</p></div></li>
+    <li><div><strong>Wie is het primaire publiek?</strong><p>Leveranciers, bronhouders, afnemers of bestuur. Dat bepaalt taal en detailniveau.</p></div></li>
+    <li><div><strong>Twee assen apart, of één schakelaar huidig en nieuw?</strong><p>Eén schakelaar vertelt makkelijker, maar verbergt dat de richtingen los in te voeren zijn.</p></div></li>
+    <li><div><strong>Welke scenario's moeten erin?</strong><p>Nu: beschikking, afwijkende levering, storing bij de LV, correctie op historie. Kandidaten: verbinding valt weg zonder antwoord, een afwijkende nieuwe waarde, uitbesteed beheer bij REST, hoe een afnemer een signaal krijgt.</p></div></li>
+    <li><div><strong>Wat willen we van leveranciers terughoren?</strong><p>Bronhouders, leveranciers en afnemers reageerden niet op de consultatie. De demonstrator kan ook dienen om de installed base en hun zorgen op te halen.</p></div></li>
+    <li><div><strong>Hoe tonen we wat nog niet is afgesproken?</strong><p>Notificatie, batch, definitie van correctie, limietheaders, WOZ-specifieke velden in foutmeldingen en de WOZ-standaard die StUF-WOZ vervangt. Nu met het label "nog af te spreken".</p></div></li>
+    <li><div><strong>Krijgen LV-kant en afnemerskant een vaste plek?</strong><p>Bijvoorbeeld een kolom "Afspraken en standaard" in D (Waarderingskamer, VNG, Logius) en de lasten van de LV als eigen rijen.</p></div></li>
+    <li><div><strong>Tonen we ebMS3/AS4 als variant?</strong><p>Het laat zien dat een onderhoudstransitie de keten structureel gelijk houdt. Het kan ook afleiden.</p></div></li>
+    <li><div><strong>Wie toetst domeinlogica en voorbeelden?</strong><p>Bijvoorbeeld Waarderingskamer, Kadaster, één leverancier en één afnemer, voordat we het extern tonen.</p></div></li>
+    <li><div><strong>Welke uitwerkingsgraad hierna?</strong><p>Verfijnde klikbare wireframe, of een werkende demo met echte API-aanroepen naar een testvoorziening.</p></div></li>
+  </ol>
+
+  <h2>Begrippen</h2>
+  <dl class="gloss">
+    <div><dt>Bronhouder</dt><dd>Gemeente of samenwerkingsverband dat de WOZ-gegevens aanlevert en verantwoordelijk is voor de juistheid.</dd></div>
+    <div><dt>LV-WOZ</dt><dd>Landelijke voorziening, beheerd door het Kadaster, die de gegevens aan afnemers verstrekt.</dd></div>
+    <div><dt>StUF-WOZ</dt><dd>Huidige berichtenstandaard. Wordt onderhouden, niet doorontwikkeld.<span data-refs="STUF-WOZ"></span></dd></div>
+    <div><dt>ebMS2, ebMS3/AS4</dt><dd>Transportprotocollen met betrouwbare aflevering via een MSH. ebMS3/AS4 is de opvolger.<span data-refs="DK-EBMS EBMS2 AS4"></span></dd></div>
+    <div><dt>MSH</dt><dd>Message Service Handler: aparte adapter naast de WOZ-applicatie die het ebMS-protocol afhandelt.</dd></div>
+    <div><dt>CPA, PMode</dt><dd>Afspraken per verbinding: CPA bij ebMS2 (bilateraal), PMode bij ebMS3/AS4.<span data-refs="DK-EBMS AS4"></span></dd></div>
+    <div><dt>Dienstbericht</dt><dd>StUF-bericht voor één WOZ-gebeurtenis, met daarin kennisgevingen. Er zijn er 25.</dd></div>
+    <div><dt>Oud en nieuw</dt><dd>Een wijzigkennisgeving draagt de oude en de nieuwe situatie. De LV toetst de oude aan haar eigen toestand.</dd></div>
+    <div><dt>Conforme kopie</dt><dd>Huidig ontwerpuitgangspunt: de LV is een volledige kopie van de gemeentelijke administratie.</dd></div>
+    <div><dt>Leveren en overeenstemmen</dt><dd>Richting 1: een levering draagt alleen de nieuwe toestand; de LV legt leveringen op een stapel en leidt projecties af.<span data-refs="WET ADV-LO"></span></dd></div>
+    <div><dt>Stapel</dt><dd>Aangroeiende reeks leveringen per beschikkingsjaar, elk met het tijdstip waarop de LV haar vastlegde.</dd></div>
+    <div><dt>Projectie</dt><dd>Afgeleid beeld voor een afnemer, dat een specifieke vraag beantwoordt.</dd></div>
+    <div><dt>Beschouwingsmoment</dt><dd>De momenten (geldigheid en registratie) waarop een vraag betrekking heeft. Maakt bevragen herhaalbaar.<span data-refs="ADV-BM"></span></dd></div>
+    <div><dt>Beschikkingsjaar</dt><dd>Belastingjaar waarvoor een WOZ-waarde geldt. Heeft een eigen waardepeildatum: het moment waarnaar is getaxeerd.</dd></div>
+    <div><dt>Synchroon REST</dt><dd>Richting 2: één HTTPS-aanroep waarin levering en verwerkingsresultaat samenvallen.<span data-refs="DK-REST ADR ADV-SYN"></span></dd></div>
+    <div><dt>FSC, mTLS</dt><dd>FSC regelt vinden, contracten en logging tussen organisaties; mTLS is tweezijdige TLS met PKIoverheid-certificaten.<span data-refs="FSC PKIO"></span></dd></div>
+    <div><dt>Idempotency-Key</dt><dd>Sleutel waarmee een aanroep veilig opnieuw kan worden aangeboden, zonder dubbele verwerking.<span data-refs="IDEMP"></span></dd></div>
+    <div><dt>2xx, 400, 429, 503</dt><dd>HTTP-antwoorden: geaccepteerd, niet geaccepteerd met reden (Bad Request), te veel aanroepen, tijdelijk niet beschikbaar.<span data-refs="RFC9110 RFC6585"></span></dd></div>
+    <div><dt>Terugmelding</dt><dd>Signaal van LV of afnemer aan de bronhouder over een mogelijke fout. De faciliteit bestaat al.</dd></div>
+    <div><dt>Problem details</dt><dd>Vast formaat voor foutantwoorden van een API, met verplicht <code>status</code>, <code>title</code> en <code>detail</code>.<span data-refs="ADR-PD RFC9457"></span></dd></div>
+    <div><dt>Digilevering</dt><dd>Voorziening van Logius waarmee de LV nu bronberichten doorstuurt aan afnemers.<span data-refs="DIGIL"></span></dd></div>
+    <div><dt>Nog af te spreken</dt><dd>Label voor wat het advies voorstelt, maar wat nog niet in een vastgestelde standaard of in het WOZ-koppelvlak is vastgelegd.</dd></div>
+  </dl>
+
+  <h2>Standaarden en bronnen</h2>
+  <p class="small" style="margin-top:-4px">De verwijzingen die in de concepten bij stappen, taken en begrippen staan. Een gestippelde verwijzing is een concept dat nog niet is vastgesteld.</p>
+  <div class="box" style="padding:6px 20px 10px"><div class="scroll"><table class="srctab" id="srcs"></table></div></div>
+  <p class="small" style="margin-top:14px"><strong style="color:var(--ink)">Nog vast te leggen in het WOZ-koppelvlak:</strong> gedrag rond de Idempotency-Key, limietheaders en drempels per aansluiting, WOZ-specifieke velden in foutmeldingen, de definitie van correctie, notificatie aan afnemers, batchaanlevering en de WOZ-standaard die StUF-WOZ vervangt.</p>
+</section>
+
+<!-- ============ A KETEN ============ -->
+<section id="v-keten" class="wrap" hidden>
+  <p class="eyebrow">Concept A</p>
+  <h1>Eén levering door de keten</h1>
+  <p class="lede">Kies een scenario en zet transport en inhoud los van elkaar om. Loop daarna stap voor stap door wat er met de levering gebeurt.</p>
+  <div class="balans" data-balans></div>
+  <div class="controls">
+    <div class="ctl"><span class="lab">Scenario</span><div class="seg" id="a-s"></div></div>
+    <div class="ctl"><span class="lab">Transport</span><div class="seg" id="a-t"></div></div>
+    <div class="ctl"><span class="lab">Inhoud</span><div class="seg" id="a-c"></div></div>
+  </div>
+  <div class="banner" id="a-banner"></div>
+  <div class="chain" id="a-chain"></div>
+  <div class="legend"><span><i style="background:var(--ok)"></i>verwerkt of zeker</span><span><i style="background:var(--wait)"></i>wachten of onzeker</span><span><i style="background:var(--err)"></i>fout of afkeur</span><span><i></i>neutraal</span><span><span class="tag open">nog af te spreken</span></span></div>
+  <div class="agrid">
+    <div>
+      <div class="now" id="a-now" aria-live="polite"></div>
+      <div class="player">
+        <button id="a-prev">Vorige</button>
+        <button id="a-next" class="primary">Volgende stap</button>
+        <button id="a-play">Afspelen</button>
+        <button id="a-reset">Opnieuw</button>
+        <span class="count" id="a-count"></span>
+      </div>
+      <ol class="tl" id="a-steps"></ol>
+    </div>
+    <aside class="facts box" id="a-facts"></aside>
+  </div>
+  <nav class="pager"><a href="#overzicht">Overzicht</a><a href="#leverancier">B. Leveranciersblik</a></nav>
+</section>
+
+<!-- ============ B LEVERANCIER ============ -->
+<section id="v-leverancier" class="wrap" hidden>
+  <p class="eyebrow">Concept B</p>
+  <h1>Wat de WOZ-applicatie ziet</h1>
+  <p class="lede">Hetzelfde scherm "Leveringen aan LV-WOZ" in de huidige inrichting en in de lijn van het advies. Kies een scenario en schuif door de tijd na verzenden.</p>
+  <div class="balans" data-balans></div>
+  <div class="controls">
+    <div class="ctl"><span class="lab">Scenario</span><div class="seg" id="b-s"></div></div>
+  </div>
+  <div class="slider">
+    <label class="lab" for="b-time">Tijd sinds verzenden: <strong id="b-tl" style="color:var(--ink)"></strong></label>
+    <input type="range" id="b-time" min="0" max="4" step="1" value="0">
+    <div class="ticks"><span>0 s</span><span>5 s</span><span>1 min</span><span>3 uur</span><span>volgende dag</span></div>
+    <span class="small">Tijdstippen zijn illustratief; het advies noemt geen duur voor de termijn voor foutmeldingen.</span>
+  </div>
+  <div class="grid2">
+    <div class="app">
+      <div class="bar"><b>Huidig</b><span>ebMS2 + StUF, conforme kopie</span></div>
+      <div class="body"><div class="scroll"><table id="b-old"></table></div><div class="detail" id="b-oldd"></div></div>
+    </div>
+    <div class="app" style="border-color:var(--new)">
+      <div class="bar" style="border-color:var(--new)"><b style="color:var(--new)">Lijn van het advies</b><span>REST synchroon + leveren en overeenstemmen</span></div>
+      <div class="body"><div class="scroll"><table id="b-new"></table></div><div class="detail" id="b-newd"></div></div>
+    </div>
+  </div>
+  <div class="banner" style="margin-top:16px">Dit scherm bundelt beide richtingen. Directe zekerheid komt door synchroon aanleveren (richting 2). Geen afkeur op de oude situatie komt door leveren en overeenstemmen (richting 1). Elk is ook los in te voeren; concept A laat dat zien.</div>
+
+  <h2>Een afkeur zoals de applicatie hem binnenkrijgt</h2>
+  <p class="small" style="margin-top:-4px">Dezelfde afkeurreden in beide inrichtingen: een pand dat in dezelfde periode aan twee WOZ-objecten is gekoppeld. Dan kan de LV niet consistent verstrekken, dus ook in de nieuwe inrichting volgt afkeur.</p>
+  <div class="grid2">
+    <div>
+      <p class="small">Huidig: apart foutbericht via de MSH. Het kan uren duren voordat de bronhouder het ziet. Schematisch en ingekort.<span data-refs="STUF-WOZ"></span></p>
+<pre>&lt;StUF:Fo0xBericht&gt;
+  &lt;StUF:stuurgegevens&gt;
+    &lt;StUF:berichtcode&gt;Fo0x&lt;/StUF:berichtcode&gt;
+    &lt;StUF:referentienummer&gt;LV-88213977&lt;/StUF:referentienummer&gt;
+    &lt;StUF:crossRefnummer&gt;...&lt;/StUF:crossRefnummer&gt;
+  &lt;/StUF:stuurgegevens&gt;
+  &lt;StUF:body&gt;
+    &lt;StUF:code&gt;...&lt;/StUF:code&gt;
+    &lt;StUF:omschrijving&gt;Pand in dezelfde periode
+      aan twee WOZ-objecten gekoppeld&lt;/StUF:omschrijving&gt;
+  &lt;/StUF:body&gt;
+&lt;/StUF:Fo0xBericht&gt;</pre>
+      <p class="small" style="margin-top:8px">Het koppelen aan het verzonden bericht lukt niet altijd: ebMS-Message-ID en StUF-referentie sluiten niet altijd op elkaar aan.</p>
+    </div>
+    <div>
+      <p class="small">Nieuw: 400-antwoord op dezelfde aanroep, met problem details volgens de API Design Rules. Dat formaat is al afgesproken.<span data-refs="ADR-PD RFC9457"></span></p>
+<pre>HTTP/1.1 400 Bad Request
+Content-Type: application/problem+json
+
+{
+  "status": 400,
+  "title": "Levering niet geaccepteerd",
+  "detail": "Pand 0599100000012345 is in dezelfde
+    periode aan twee WOZ-objecten gekoppeld.",
+  "levering": "L-2027-000124",
+  "gebeurtenis": "Ontstaan WOZ-object"
+}</pre>
+      <p class="small" style="margin-top:8px"><code>status</code>, <code>title</code> en <code>detail</code> zijn verplicht volgens de API Design Rules. <code>levering</code> en <code>gebeurtenis</code> zijn WOZ-specifieke uitbreidingen <span class="tag open">nog af te spreken</span></p>
+      <p class="small">De ADR schrijft 400 voor bij ongeldige invoer en ziet geen meerwaarde in 422. Dat deze inhoudelijke afkeur ook een 400 is, leggen we vast in het koppelvlak.<span data-refs="ADR-400"></span></p>
+    </div>
+  </div>
+
+  <h2>Wat de leverancier bouwt en beheert</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Huidig</h3>
+      <ul class="build">
+        <li><span class="tag keep">bouwen</span><span>StUF-WOZ-dienstberichten vormen, 25 typen; bij wijzigingen oud en nieuw</span><span class="x"><span data-refs="STUF-WOZ"></span></span></li>
+        <li><span class="tag keep">koppelen</span><span>Koppeling met een MSH, of het beheer daarvan uitbesteden. De MSH buffert en herhaalt, de applicatie merkt daar weinig van.</span><span class="x"><span data-refs="DK-EBMS EBMS2"></span></span></li>
+        <li><span class="tag keep">beheren</span><span>CPA's per gemeente en PKIoverheid-certificaten; bij vernieuwing alle CPA's opnieuw</span><span class="x"><span data-refs="DK-EBMS PKIO"></span></span></li>
+        <li><span class="tag keep">vertalen</span><span>ebMS-fouten uit de MSH omzetten naar meldingen in de applicatie</span></li>
+        <li><span class="tag keep">koppelen</span><span>Asynchrone foutmeldingen terugvinden bij het verzonden bericht</span></li>
+        <li><span class="tag keep">herstellen</span><span>Synchronisatieberichten met volledige historie, strikt gesorteerd</span><span class="x"><span data-refs="STUF-WOZ"></span></span></li>
+      </ul>
+    </div>
+    <div class="box" style="border-color:var(--new)">
+      <h3 style="color:var(--new)">Lijn van het advies</h3>
+      <ul class="build" id="b-build"></ul>
+      <p class="note" style="margin:12px 0 0">Batchaanlevering is een mogelijke uitbreiding. Open: partial success, een herziene batch met dezelfde sleutel, en of een batch transactioneel moet zijn.</p>
+    </div>
+  </div>
+  <nav class="pager"><a href="#keten">A. Keten</a><a href="#stapel">C. Stapel en projecties</a></nav>
+</section>
+
+<!-- ============ C STAPEL ============ -->
+<section id="v-stapel" class="wrap" hidden>
+  <p class="eyebrow">Concept C</p>
+  <h1>Wat wist de LV op dag T?</h1>
+  <p class="lede">Eén WOZ-object, beschikkingsjaar 2027, waardepeildatum 1 januari 2026. Schuif het kijkmoment T en kies voor wie de projectie is.<span data-refs="WET ADV-BM"></span></p>
+  <div class="balans" data-balans></div>
+  <div class="slider" style="margin-top:18px">
+    <label class="lab" for="c-time">Kijkmoment T, wat stond er op die dag in de LV (beschouwingsmoment registratie): <strong id="c-tl" style="color:var(--ink)"></strong></label>
+    <input type="range" id="c-time" min="0" max="340" step="1" value="69">
+    <div class="ticks"><span>15 jan</span><span>apr</span><span>jul</span><span>okt</span><span>dec</span></div>
+  </div>
+  <div class="controls" style="margin-top:0">
+    <div class="ctl"><span class="lab">Projectie voor</span><div class="seg" id="c-p"></div></div>
+  </div>
+  <div class="cgrid">
+    <div class="box">
+      <h3>Huidig: conforme kopie</h3>
+      <p class="small">De LV houdt een gereconstrueerde registratie bij, met materiële historie en de formele tijdlijn van de bronhouder. Wanneer de LV zelf iets wist, legt zij niet vast. Afnemers krijgen bronberichten en leiden zelf af.<span data-refs="STUF-WOZ DIGIL"></span></p>
+      <div class="answer" id="c-oldans"></div>
+      <h3 style="margin-top:16px">Gereconstrueerde registratie in de LV, actueel</h3>
+      <div class="scroll"><table id="c-oldtab"></table></div>
+      <div id="c-inboxwrap">
+        <h3 style="margin-top:16px" id="c-inboxh"></h3>
+        <div class="inbox" id="c-inbox"></div>
+      </div>
+    </div>
+    <div class="box" style="border-color:var(--new)">
+      <h3 style="color:var(--new)">Leveren en overeenstemmen: stapel per beschikkingsjaar</h3>
+      <p class="small">Elke levering blijft staan met het tijdstip waarop de LV haar vastlegde. Bij dezelfde periode en hetzelfde feit telt de meest recente.<span data-refs="ADV-LO"></span></p>
+      <div class="answer" id="c-newans"></div>
+      <div class="stack" id="c-stack" style="margin-top:14px"></div>
+      <div class="ghoststack" style="margin-top:10px">Stapel beschikkingsjaar 2026 (waardepeildatum 1 januari 2025), apart</div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:14px">Voorbeeldobject, data en bedragen zijn verzonnen. Het CBS en andere afnemers vallen buiten dit voorbeeld. Hoe de LV de stapel opslaat is een keuze van het Kadaster; welke projecties er zijn spreken LV en afnemers af.</p>
+  <nav class="pager"><a href="#leverancier">B. Leveranciersblik</a><a href="#verschuiving">D. Wie doet wat</a></nav>
+</section>
+
+<!-- ============ D VERSCHUIVING ============ -->
+<section id="v-verschuiving" class="wrap" hidden>
+  <p class="eyebrow">Concept D</p>
+  <h1>Welke taak ligt waar?</h1>
+  <p class="lede">Elk blokje is een taak in de keten. Schakel transport en inhoud om en zie het blokje naar een andere partij gaan, of van karakter veranderen.</p>
+  <div class="balans" data-balans></div>
+  <div class="controls">
+    <div class="ctl"><span class="lab">Transport</span><div class="seg" id="d-t"></div></div>
+    <div class="ctl"><span class="lab">Inhoud</span><div class="seg" id="d-c"></div></div>
+  </div>
+  <div class="banner" id="d-banner"></div>
+  <div class="keys"><span><i class="m"></i>naar andere partij</span><span><i class="f"></i>oude plek</span><span><i class="r"></i>zelfde partij, andere invulling</span><span><i></i>ongewijzigd</span></div>
+  <div class="shift" id="d-shift"></div>
+  <h2>Wat niet verdwijnt, en wat erbij komt</h2>
+  <div class="cards5">
+    <div class="box hatch"><h3>Inhoudelijke complexiteit</h3><p>Bitemporele historie, correcties met terugwerkende kracht en consistentiebewaking blijven complex, in welke standaard ook.</p></div>
+    <div class="box hatch"><h3>Afspraken in plaats van protocol</h3><p>Wat ebMS2 nu regelt (betrouwbare aflevering, herhaling, duplicaat-eliminatie) moet bij REST expliciet worden afgesproken en gestandaardiseerd.</p></div>
+    <div class="box hatch"><h3>Nieuwe last bij de LV</h3><p>De piek realtime verwerken, iedere bevestigde levering behouden, projecties afspreken en herhaalbaar houden.</p></div>
+    <div class="box hatch"><h3>Migratie</h3><p>Een periode met twee koppelvlakken naast elkaar, bij circa 340 aansluitingen. De piek in januari en februari beperkt het venster.</p></div>
+    <div class="box hatch"><h3>Vertrouwen</h3><p>De winst komt pas als afnemers durven te bouwen op de interpretatie van de LV. Dat raakt werkprocessen, niet alleen koppelvlakken.</p></div>
+  </div>
+  <nav class="pager"><a href="#stapel">C. Stapel en projecties</a><a href="#overzicht">Overzicht</a></nav>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Wireframe op basis van het implementatie-advies modernisering gegevensaanlevering LV-WOZ (Geonovum, versie ter vaststelling). Aantallen komen uit het advies.<span data-refs="ADV"></span> Endpoints, berichtnummers, tijdstippen en voorbeeldgegevens zijn illustratief. Waar een standaard geldt, staat een verwijzing; wat nog in het WOZ-koppelvlak moet worden vastgelegd, heeft het label "nog af te spreken".
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const S = {t:'ebms2', c:'ck'};
+const T_OPTS = [['ebms2','ebMS2 (huidig)'],['ebms3','ebMS3/AS4'],['rest','REST synchroon']];
+const C_OPTS = [['ck','Conforme kopie (huidig)'],['lo','Leveren en overeenstemmen']];
+const OPEN = '<span class="tag open">nog af te spreken</span>';
+const ADRU = 'https://gitdocumentatie.logius.nl/publicatie/api/adr/2.2.2/', ADVU = 'https://docs.geostandaarden.nl/kbi/woz-advies/';
+/* sleutel: [label, omschrijving, url, status] */
+const REFS = {
+  'ADR':      ['ADR 2.2.2', 'REST API Design Rules 2.2.2 (Logius)', ADRU, 'std'],
+  'ADR-PD':   ['ADR problem-details', 'ADR-regel /core/error-handling/problem-details: problem+json met status, title en detail', ADRU + '#/core/error-handling/problem-details', 'std'],
+  'ADR-400':  ['ADR invalid-input', 'ADR-regel /core/error-handling/invalid-input: 400 bij ongeldige invoer', ADRU + '#/core/error-handling/invalid-input', 'std'],
+  'DK-REST':  ['DK REST-API', 'Digikoppeling Koppelvlakstandaard REST-API', 'https://gitdocumentatie.logius.nl/publicatie/dk/restapi/', 'std'],
+  'FSC':      ['FSC Core', 'Federated Service Connectivity, Core', 'https://gitdocumentatie.logius.nl/publicatie/fsc/core/', 'std'],
+  'PKIO':     ['PKIoverheid', 'PKIoverheid-certificaten (Logius)', 'https://www.logius.nl/domeinen/toegang/pkioverheid', 'std'],
+  'RFC9110':  ['RFC 9110', 'HTTP Semantics: statuscodes, 503 Service Unavailable en Retry-After', 'https://www.rfc-editor.org/rfc/rfc9110', 'std'],
+  'RFC6585':  ['RFC 6585', 'Additional HTTP Status Codes: 429 Too Many Requests', 'https://www.rfc-editor.org/rfc/rfc6585', 'std'],
+  'RFC9457':  ['RFC 9457', 'Problem Details for HTTP APIs', 'https://www.rfc-editor.org/rfc/rfc9457', 'std'],
+  'IDEMP':    ['Idempotency-Key (IETF-concept)', 'The Idempotency-Key HTTP Header Field, Internet-Draft', 'https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/', 'concept'],
+  'RATEL':    ['RateLimit-headers (IETF-concept)', 'RateLimit header fields for HTTP, Internet-Draft', 'https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/', 'concept'],
+  'DK-EBMS':  ['DK ebMS2', 'Digikoppeling Koppelvlakstandaard ebMS2', 'https://gitdocumentatie.logius.nl/publicatie/dk/ebms/', 'std'],
+  'EBMS2':    ['ebMS 2.0 §6.4-6.5', 'OASIS ebXML Message Service 2.0: Retries, RetryInterval en opnieuw verzenden', 'https://www.oasis-open.org/committees/ebxml-msg/documents/ebMS_v2_0.pdf', 'std'],
+  'AS4':      ['AS4-profiel', 'OASIS AS4 Profile of ebMS 3.0 (PModes)', 'https://docs.oasis-open.org/ebxml-msg/ebms/v3.0/profiles/AS4-profile/v1.0/os/AS4-profile-v1.0-os.html', 'std'],
+  'DK-ROAD':  ['DK-roadmap', 'Digikoppeling Roadmap 2024-2025', 'https://gitdocumentatie.logius.nl/publicatie/dk/roadmap/2024-2025/', 'kader'],
+  'STUF-WOZ': ['StUF-WOZ 03.12', 'StUF WOZ 03.12, technische specificaties LV WOZ (Waarderingskamer)', 'https://www.waarderingskamer.nl/basisregistratie-woz-lv-woz/stuf-woz-0312/', 'woz'],
+  'DIGIL':    ['WOZ Digilevering', 'WOZ Digilevering (Kadaster)', 'https://www.kadaster.nl/zakelijk/producten/adressen-en-gebouwen/woz-digilevering', 'woz'],
+  'WET':      ['Wet WOZ', 'Wet waardering onroerende zaken, art. 37aa (overeenstemmen) en 37b (leveren)', 'https://wetten.overheid.nl/BWBR0007119/', 'kader'],
+  'ADV':      ['Advies', 'Implementatie-advies modernisering gegevensaanlevering LV-WOZ', ADVU, 'advies'],
+  'ADV-LO':   ['Advies: leveren en overeenstemmen', 'Advies, richting 1: leveren en overeenstemmen', ADVU + '#leveren-en-overeenstemmen', 'advies'],
+  'ADV-SYN':  ['Advies: synchroon aanleveren', 'Advies, richting 2: synchroon aanleveren en verwerken', ADVU + '#synchroon-aanleveren-en-verwerken', 'advies'],
+  'ADV-CAP':  ['Advies: capaciteitsbeheersing', 'Advies, richting 2: capaciteitsbeheersing', ADVU + '#capaciteitsbeheersing', 'advies'],
+  'ADV-BM':   ['Advies: beschouwingsmomenten', 'Advies, functionele kaders: herhaalbaarheid en beschouwingsmomenten', ADVU + '#herhaalbaarheid-en-beschouwingsmomenten', 'advies']
+};
+const STATUS = {std:'vastgestelde standaard', concept:'concept, nog niet vastgesteld', woz:'huidig WOZ-koppelvlak', kader:'wet of beleid', advies:'het advies'};
+const ref = k => { const r = REFS[k]; if (!r) { (window.__missingRefs = window.__missingRefs || []).push(k); return ''; } return `<a class="ref ref-${r[3]}" href="${r[2]}" target="_blank" rel="noopener" title="${r[1]} (${STATUS[r[3]]})">${r[0]}</a>`; };
+const refs = ks => { const a = (typeof ks === 'string' ? ks.split(' ') : ks || []).filter(Boolean); return a.length ? `<span class="refs">${a.map(ref).join('')}</span>` : ''; };
+document.querySelectorAll('[data-refs]').forEach(el => { el.outerHTML = refs(el.dataset.refs); });
+$('srcs').innerHTML = '<thead><tr><th>Bron</th><th>Wat</th><th>Status</th></tr></thead><tbody>' +
+  ['std','concept','woz','kader','advies'].flatMap(st => Object.keys(REFS).filter(k => REFS[k][3] === st && !k.startsWith('ADV-')).map(k =>
+    `<tr><td>${ref(k)}</td><td>${REFS[k][1]}</td><td class="st-${st}">${STATUS[st]}</td></tr>`)).join('') + '</tbody>';
+
+function seg(el, opts, val, on){
+  el.innerHTML = opts.map(([v,l]) => `<button type="button" data-v="${v}" aria-pressed="${v===val}">${l}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (b) on(b.dataset.v); };
+}
+function combo(){
+  const r = S.t === 'rest', l = S.c === 'lo', e3 = S.t === 'ebms3';
+  if (r && l) return ['Lijn van het advies','Synchroon aanleveren en verwerken, plus leveren en overeenstemmen. Op voorwaarde van gezamenlijke standaardisatie.', false, 'DK-REST ADV-SYN ADV-LO'];
+  if (r) return ['Alleen richting 2','Synchroon aanleveren en verwerken; het historiemodel blijft conforme kopie.', false, 'DK-REST ADV-SYN'];
+  if (l) return ['Alleen richting 1','Leveren en overeenstemmen over de bestaande asynchrone keten.' + (e3 ? ' Met ebMS3/AS4 als transport.' : ''), false, 'ADV-LO WET'];
+  if (e3) return ['Onderhoudstransitie','ebMS3/AS4 vervangt ebMS2; over adoptie binnen Digikoppeling is nog geen besluit. De keten blijft structureel gelijk: aparte MSH, asynchroon profiel, StUF ongemoeid.', true, 'AS4 DK-ROAD'];
+  return ['Huidig','ebMS2 en StUF, conforme kopie. Functioneert betrouwbaar; de vraag is hoe lang en tegen welke kosten.', true, 'DK-EBMS STUF-WOZ'];
+}
+function banner(el){ const [h,t,cur,k] = combo(); el.className = 'banner' + (cur ? ' cur' : ''); el.innerHTML = `<strong>${h}</strong><span>${t}</span>${refs(k)}`; }
+
+/* ---------- balans ---------- */
+const BALANS = `<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Wat nu werkt</b>De huidige keten functioneert betrouwbaar; volgens de Staat van de WOZ 2025 met minder fouten dan voorheen. Er is geen acute noodzaak.</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span><b>Wat niet verdwijnt</b>Bitemporele historie, correcties en consistentiebewaking blijven complex. Complexiteit verplaatst: wat het protocol nu regelt, moet worden afgesproken.</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z"/></svg><span><b>Wat het vraagt</b>Twee koppelvlakken naast elkaar in de overgang, nieuw werk bij leveranciers en LV, en dezelfde keuze bij andere landelijke voorzieningen.</span></div>`;
+document.querySelectorAll('[data-balans]').forEach(el => { el.innerHTML = BALANS; });
+
+/* ---------- router ---------- */
+const VIEWS = ['overzicht','keten','leverancier','stapel','verschuiving'];
+function route(){
+  const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : 'overzicht';
+  VIEWS.forEach(x => { $('v-'+x).hidden = x !== v; });
+  document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#'+v ? 'page' : 'false'));
+  if (v !== 'keten') stopPlay();
+}
+addEventListener('hashchange', () => { route(); scrollTo(0,0); });
+
+$('matrix').addEventListener('click', e => {
+  const c = e.target.closest('.cell'); if (!c) return;
+  S.t = c.dataset.t; S.c = c.dataset.c; A.i = 0; renderAll(); location.hash = 'keten';
+});
+
+/* ---------- A: keten ---------- */
+const A = {s:'goed', i:0, timer:null};
+const S_OPTS = [['goed','Beschikking zonder fouten'],['afwijkend','Afwijkende levering'],['storing','Storing bij de LV'],['correctie','Correctie op historie']];
+const EV_B = '"Nemen van een WOZ-beschikking"', EV_U = '"Doen van uitspraak bezwaar en beroep"';
+
+function stations(){
+  const e3 = S.t === 'ebms3', rest = S.t === 'rest', lo = S.c === 'lo';
+  return [
+    ['app','WOZ-applicatie','software van een leverancier', false, 'bh'],
+    ['mshB', e3 ? 'AS4-MSH bronhouder' : 'MSH bronhouder', rest ? 'vervalt als verplicht component; uitbesteden mag' : 'beheer vaak uitbesteed aan een tussenpartij', rest, 'bh'],
+    ['mshL', e3 ? 'AS4-MSH LV' : 'MSH LV', rest ? 'vervalt' : e3 ? 'PModes in plaats van CPA’s' : 'CPA per gemeente, circa 340', rest, 'lv'],
+    ['lv','LV-WOZ', lo ? 'stapel leveringen' : 'conforme kopie', false, 'lv'],
+    ['dl', lo ? 'Projecties' : 'Digilevering', lo ? 'projectie per afnemer; notificatie apart te kiezen' : 'bronbericht doorgestuurd, gefilterd op gebied', false, lo ? 'lv' : 'lg'],
+    ['af','Eigen systemen','Belastingdienst, waterschappen, CBS', false, 'af']
+  ];
+}
+const PARTY = {bh:['Bronhouder','één of meer gemeenten'], lv:['Landelijke voorziening','Kadaster'], lg:['Logius',''], af:['Afnemers','']};
+const st = (at, tm, ti, tx, k='', o=false) => ({at, tm, ti, tx, k, o});
+/* bronnen per stap, op titel; bij ebMS3 wijzen ebMS2-verwijzingen naar het AS4-profiel */
+const STEP_REFS = {
+  'Dienstbericht vormen':'STUF-WOZ', 'Dienstbericht na eerdere afkeur':'STUF-WOZ', 'Gebeurtenis samenstellen':'STUF-WOZ', 'Levering na eerdere afkeur':'STUF-WOZ',
+  'Synchronisatiebericht':'STUF-WOZ', 'Afgekeurd':'STUF-WOZ', 'Foutbericht als apart bericht':'STUF-WOZ', 'Herstel via synchronisatie':'STUF-WOZ',
+  'Levering samenstellen':'ADV-LO WET', 'Levering na eerdere misser':'ADV-LO', 'Correctie-gebeurtenis':'ADV-LO', 'Vastgelegd, geen afkeur op de oude situatie':'ADV-LO',
+  'Overdracht aan MSH':'DK-EBMS', 'Overdracht aan AS4-MSH':'DK-EBMS', 'Transport en acknowledgement':'DK-EBMS EBMS2',
+  'De MSH vangt het op':'EBMS2', 'De AS4-MSH vangt het op':'EBMS2', 'LV weer beschikbaar':'EBMS2',
+  'Eén HTTPS-aanroep':'DK-REST FSC PKIO IDEMP', '2xx: vastgelegd':'RFC9110', '400: niet geaccepteerd, met reden':'ADR-PD RFC9457',
+  '503 met Retry-After':'RFC9110 ADV-CAP', 'Na herstel komt alles tegelijk':'RFC6585 RATEL ADV-CAP', 'Opnieuw aanbieden, in eigen tempo':'IDEMP RFC6585',
+  'Bronbericht doorsturen':'DIGIL', 'Projecties bijwerken':'ADV-BM'
+};
+const stepRefs = ti => { let a = (STEP_REFS[ti] || '').split(' ').filter(Boolean); if (S.t === 'ebms3') a = [...new Set(a.map(k => k === 'DK-EBMS' || k === 'EBMS2' ? 'AS4' : k))]; return a; };
+
+function prep(s, lo, rest){
+  if (s === 'goed') return lo
+    ? st('app','09:00:00','Levering samenstellen',`De applicatie stelt een levering samen: gebeurtenis ${EV_B}, met kennisgevingen die alleen de nieuwe toestand voor de periode dragen. Een beschikking voegt alleen toe.`)
+    : st('app','09:00:00', rest ? 'Gebeurtenis samenstellen' : 'Dienstbericht vormen', `De applicatie vormt ${rest ? 'de gebeurtenis' : 'het StUF-dienstbericht'} ${EV_B}. Een beschikking voegt alleen toe; er is geen oude situatie.${rest ? ' Het historiemodel blijft zoals het is, nu over REST.' : ''}`);
+  if (s === 'afwijkend') {
+    if (lo) return st('app','09:00:00','Levering na eerdere misser',`Een eerdere levering over dit object is niet verwerkt. De nieuwe levering ${EV_U} draagt alleen de nieuwe waarde (395.000) voor de periode; er is geen oude situatie die moet aansluiten.`);
+    if (rest) return st('app','09:00:00','Levering na eerdere afkeur',`Een eerder bericht over dit object is direct afgekeurd (400), maar nog niet hersteld. De wijzigkennisgeving in ${EV_U} draagt oud 412.000 en nieuw 395.000; die oude situatie sluit daardoor niet aan op de LV.`);
+    return st('app','09:00:00','Dienstbericht na eerdere afkeur',`Een eerder bericht over dit object is afgekeurd, maar de foutmelding is nog niet bij de bronhouder. Het dienstbericht ${EV_U} draagt oud 412.000 en nieuw 395.000; die oude situatie sluit niet aan op de LV.`);
+  }
+  if (s === 'storing') return st('app','09:00:00','Onverwachte storing bij de LV','Een gewone werkdag. De LV is een paar uur niet bereikbaar. De applicatie verstuurt intussen beschikkingen en uitspraken.');
+  return lo
+    ? st('app','09:00:00','Correctie-gebeurtenis','De gemeente vindt een fout in een historische periode en levert een gebeurtenis van het type "Correctie", met alleen de juiste toestand voor die periode. De definitie van correctie moet nog scherper worden vastgelegd.','',true)
+    : st('app','09:00:00','Synchronisatiebericht','Er is geen correctie-gebeurtenis. De enige route is een synchronisatiebericht met de volledige historie, oplopend gesorteerd op tijdstipRegistratie en beginGeldigheid.');
+}
+function process(s, lo, tm){
+  if (s === 'afwijkend') return lo
+    ? st('lv',tm,'Vastgelegd, geen afkeur op de oude situatie','Er is geen oude situatie om tegen te valideren. De LV controleert de nieuwe toestand op gebruikbaarheid en legt de levering vast. Afkeur blijft waar de LV niet kan verstrekken; de meeste huidige afkeurgronden gaan over de nieuwe toestand.','ok')
+    : st('lv',tm,'Afgekeurd','De oude situatie klopt niet met de toestand in de LV. ' + (S.t === 'rest' ? 'De hele levering' : 'Het hele dienstbericht') + ' wordt afgekeurd en de LV vraagt om synchronisatie.','err');
+  if (s === 'correctie') return lo
+    ? st('lv',tm,'Op de stapel','De LV legt de correctie vast. Voor deze periode telt nu de meest recente uitspraak; de eerdere blijft zichtbaar.','ok')
+    : st('lv',tm,'Historie vervangen','De LV verwerkt het synchronisatiebericht en vervangt de historie. Welke gebeurtenis de wijziging veroorzaakte, staat er niet in.','ok');
+  return lo
+    ? st('lv',tm,'Op de stapel','De LV legt de levering vast op de stapel van beschikkingsjaar 2027, met haar eigen registratietijdstip. Er wordt niets overschreven.','ok')
+    : st('lv',tm,'Verwerkt','De LV valideert de kennisgevingen, legt de beschikking vast en reconstrueert de formele historie van de bronhouder. Zo gaat het bij het overgrote deel van de berichten.','ok');
+}
+function down(s, lo, err){
+  if (err) return [st('af','later','Afnemers wachten','Afnemers krijgen niets voor deze gebeurtenis. Komt het herstel via synchronisatie, dan krijgen ze veel berichten zonder nieuwe informatie, zonder te kunnen zien welke gebeurtenissen erachter zaten.')];
+  if (lo) return [
+    st('dl','volgens afspraak','Projecties bijwerken','De LV leidt per afnemer een projectie af uit de stapel. Wanneer een levering in een projectie zichtbaar is, en hoe afnemers een signaal krijgen, is nog af te spreken.','',true),
+    st('af','eigen planning','Afnemer kan bouwen op de LV', s === 'correctie' ? 'De afnemer ziet expliciet dat het een correctie is, geen nieuwe wijziging. De afleiding is al gedaan, mits de afnemer de projectie afneemt.' : 'De gebeurtenis is expliciet en de projectie past op de eigen behoefte, als de afnemer die afneemt en de interpretatie van de LV vertrouwt. Eigen verwerking blijft mogelijk.', 'wait')];
+  return [
+    st('dl','enkele minuten','Bronbericht doorsturen','De LV interpreteert het bericht, maar stuurt het bronbericht via Digilevering door, gefilterd per afnemertype en op gebied of gemeente. Haar interpretatie gaat niet mee.'),
+    st('af','eigen planning','Elke afnemer leidt opnieuw af', s === 'correctie' ? 'Uit het synchronisatiebericht blijkt niet of dit een correctie of een wijziging is. Elke afnemer moet dat zelf afleiden.' : 'Iedere afnemer reconstrueert eerst uit de datamutaties wat er is gebeurd, en verwerkt het daarna in het eigen werkproces.')];
+}
+function chain(){
+  const s = A.s, lo = S.c === 'lo', rest = S.t === 'rest', e3 = S.t === 'ebms3';
+  const msh = e3 ? 'AS4-MSH' : 'MSH';
+  const err = (s === 'afwijkend' && !lo);
+  const out = [prep(s, lo, rest)];
+  if (s === 'storing') {
+    if (rest) {
+      out.push(
+        st('app','09:00:01','503 met Retry-After','De LV antwoordt direct dat ze niet beschikbaar is. Met Retry-After geeft ze aan wanneer opnieuw proberen zin heeft. Beide zijn HTTP-standaard.','wait'),
+        st('app','09:00:01','Lokaal bufferen','De applicatie zet de leveringen in een eigen wachtrij; het gemeentelijke werkproces loopt door. Dit is nieuw werk voor de leverancier, of voor een gedeeld of uitbesteed component.','wait'),
+        st('lv','11:05:00','Na herstel komt alles tegelijk','Alle bronhouders bieden tegelijk opnieuw aan. De LV moet die golf realtime verwerken, met limieten per aansluiting (429), en iedere bevestigde levering behouden. Dat is nieuwe last voor de LV.','wait',true),
+        st('app','11:05:00','Opnieuw aanbieden, in eigen tempo','De applicatie biedt de leveringen in eigen volgorde aan en dempt het tempo bij 429. Bleef een antwoord uit, dan opnieuw met dezelfde Idempotency-Key, of eerst opvragen wat de LV heeft vastgelegd.','',true),
+        lo ? st('lv','11:05:01','Op de stapel','De LV legt de leveringen vast in de volgorde van aanbieden, met haar eigen registratietijdstip.','ok')
+           : st('lv','11:05:01','Verwerkt','Biedt de bronhouder in de juiste volgorde aan, dan sluit de oude situatie aan en past de LV de wijzigingen toe.','ok'),
+        st('app','11:05:01','2xx: vastgelegd','Per levering zegt het antwoord dat ze is vastgelegd. Zekerheid zonder wachttermijn.','ok'));
+    } else {
+      out.push(
+        st('mshB','09:00:02','De '+msh+' vangt het op','De '+msh+' bewaart de berichten en herhaalt ze per bericht. Dat de applicatie er weinig van merkt, is een voordeel van de MSH. Het protocol weet vooraf niet of de LV bereikbaar is; bij veel berichten levert dat veel identieke foutmeldingen op.','wait'),
+        st('mshL','11:05:00','LV weer beschikbaar','De '+msh+' van de LV ontvangt weer en bevestigt; de LV verwerkt de berichten uit haar eigen wachtrij, in eigen tempo. Raakten de herhaalpogingen uit de '+(e3 ? 'PMode' : 'CPA')+' op tijdens de storing, dan krijgt de bronhouder een foutmelding en moet die opnieuw verzenden.','wait'),
+        lo ? st('lv','11:05:30','Vastgelegd; volgorde blijft ertoe doen','Zonder oude situatie volgt geen afkeur op volgorde. Wel telt bij overlap de laatst vastgelegde uitspraak, dus de volgorde van leveren blijft belangrijk.','ok')
+           : st('lv','11:05:30','Meestal verwerkt; soms afkeur op volgorde','De meeste berichten worden gewoon verwerkt. Stonden er voor hetzelfde object meerdere gebeurtenissen kort na elkaar in de wachtrij, zoals bij een flitsbezwaar, dan kan de volgorde verloren zijn gegaan en volgt afkeur.','wait'),
+        st('app','na de termijn','Geen bericht is goed bericht','Er komt geen expliciete bevestiging van verwerking. Zekerheid pas na de termijn voor foutmeldingen.','wait'));
+    }
+    out.push(...down(s, lo, false));
+    return out;
+  }
+  if (rest) {
+    out.push(st('app','09:00:01','Eén HTTPS-aanroep','De applicatie roept de LV rechtstreeks aan (mTLS, FSC) met een Idempotency-Key. Een aparte MSH is niet nodig; een lichtgewicht tussencomponent of uitbesteed beheer mag, maar is geen eis.','',true));
+    out.push(process(s, lo, '09:00:01'));
+    out.push(err
+      ? st('app','09:00:02','400: niet geaccepteerd, met reden','In hetzelfde antwoord meldt de LV dat de levering in deze vorm niet is geaccepteerd, met de reden erbij in problem details volgens de API Design Rules. De fout komt meteen bij de applicatie die hem kan oplossen.','err')
+      : st('app','09:00:02','2xx: vastgelegd','Het antwoord op dezelfde aanroep zegt dat de levering is vastgelegd. Ontvangst en verwerkingsresultaat vallen samen.','ok'));
+  } else {
+    out.push(
+      st('mshB','09:00:02','Overdracht aan '+msh,'De applicatie geeft het bericht af aan de '+msh+'. Bij uitbesteed beheer staat die bij een tussenpartij. Vanaf hier ziet de applicatie alleen wat de '+msh+' terugmeldt.'),
+      st('mshL','09:00:05','Transport en acknowledgement','Het bericht gaat volgens de '+(e3 ? 'PMode' : 'CPA')+' naar de '+msh+' van de LV. De acknowledgement bevestigt alleen technische ontvangst, geen verwerking. Of de applicatie die ziet, hangt af van de koppeling met de '+msh+'.','wait'),
+      process(s, lo, '09:00:40'));
+    if (err) out.push(
+      st('mshL','09:01','Foutbericht als apart bericht','De LV stuurt een foutbericht terug via de MSH. Ter vergelijking: maandelijks 100.000 tot 200.000 foutmeldingen, bij circa 10 miljoen beschikkingen in de piek. Een deel komt uit identificatieproblemen, en die blijven bij elke standaard.','err'),
+      st('mshB','09:01','Bij de tussenpartij','Bij uitbesteed '+msh+'-beheer komt de melding bij de tussenpartij binnen. Het kan uren duren voordat de bronhouder hem ziet, en soms bereikt hij de bronhouder niet.','err'),
+      st('app','uren later, of niet','Koppelen aan het verzonden bericht','De applicatie moet de melding terugvinden bij het eerder verzonden bericht. ebMS-Message-ID en StUF-referentie sluiten niet altijd op elkaar aan.','err'));
+    else out.push(st('app','na de termijn','Geen bericht is goed bericht','Er komt geen expliciete bevestiging van verwerking. Zekerheid pas na de termijn voor foutmeldingen, ook als alles direct goed ging.','wait'));
+  }
+  if (err) out.push(rest
+    ? st('app','dagen','Herstel via synchronisatie','De applicatie wist van de afkeur en kan vervolgberichten over dit object tegenhouden. Het herstel zelf blijft via synchronisatie lopen, omdat het historiemodel niet verandert.','err')
+    : st('app','dagen','Herstel via synchronisatie','Tot herstel lopen gemeente en LV uiteen; vervolgberichten over dit object worden ook afgekeurd. De bronhouder moet de volledige historie in volgorde aanleveren. Niet elk WOZ-systeem kan dat.','err'));
+  if (s === 'afwijkend' && lo) out.push(st('app','later','Eventueel terugmelding','Signaleert de LV of een afnemer achteraf een inhoudelijke afwijking, dan komt die via de terugmeldfaciliteit bij de bronhouder. Die corrigeert met een nieuwe levering. De faciliteit bestaat al, maar moet daarvoor sterker worden.'));
+  out.push(...down(s, lo, err));
+  return out;
+}
+function facts(){
+  const s = A.s, lo = S.c === 'lo', rest = S.t === 'rest', e3 = S.t === 'ebms3';
+  const err = s === 'afwijkend' && !lo;
+  const verwerkt = err ? 'Nee, afgekeurd tot herstel' : s === 'storing' ? (lo || rest ? 'Ja, na herstel' : 'Ja, na herstel; soms afkeur op volgorde') : 'Ja';
+  const zeker = rest ? 'Direct, in het antwoord' : err ? 'Uren later via de MSH, of niet' : 'Pas na de termijn voor foutmeldingen';
+  const schakels = rest ? 'Geen verplichte: directe aanroep' : e3 ? 'Twee AS4-MSH’s, met PModes' : 'Twee MSH’s en een CPA';
+  const fout = (s === 'afwijkend' && lo) ? 'Geen afkeur op de oude situatie; terugmelding achteraf' : rest ? 'De applicatie zelf, met reden' : 'De MSH, vaak bij een tussenpartij; dan pas de bronhouder';
+  const afn = lo ? 'Een projectie op maat, zodra de afnemer die afneemt; gebeurtenis expliciet' : 'Het bronbericht; zelf afleiden wat er gebeurde';
+  const verschuift = [rest ? 'Bufferen, herhalen en piekplanning naar de applicatie; realtime piekverwerking naar de LV' : '', lo ? 'Uitvoering van kwaliteitscontrole naar de bronhouder (verantwoordelijkheid lag daar al); de LV houdt een eigen formele tijdlijn bij en geeft haar interpretatie door' : ''].filter(Boolean).join('. ') || (e3 ? 'Weinig: andere versie van de MSH, PModes in plaats van CPA’s' : 'Niets');
+  return `<h3>Uitkomst van dit scenario</h3><dl>
+    <div><dt>Wordt de levering verwerkt?</dt><dd>${verwerkt}</dd></div>
+    <div><dt>Zekerheid voor de bronhouder</dt><dd>${zeker}</dd></div>
+    <div><dt>Schakels tussen applicatie en LV</dt><dd>${schakels}</dd></div>
+    <div><dt>Waar komt een fout terecht</dt><dd>${fout}</dd></div>
+    <div><dt>Wat afnemers krijgen</dt><dd>${afn}</dd></div>
+    <div><dt>Wat verschuift</dt><dd>${verschuift}</dd></div></dl>
+    <p class="note" style="margin:14px 0 0">Asynchroniteit verdwijnt niet: bij REST komt ze onder de bronhouder te liggen.</p>`;
+}
+function renderA(){
+  seg($('a-s'), S_OPTS, A.s, v => { stopPlay(); A.s = v; A.i = 0; renderA(); });
+  seg($('a-t'), T_OPTS, S.t, v => { stopPlay(); S.t = v; A.i = 0; renderAll(); });
+  seg($('a-c'), C_OPTS, S.c, v => { stopPlay(); S.c = v; A.i = 0; renderAll(); });
+  banner($('a-banner'));
+  const steps = chain();
+  A.n = steps.length; A.i = Math.min(A.i, A.n - 1);
+  const cur = steps[A.i], seen = new Set(steps.slice(0, A.i).map(x => x.at));
+  const stn = stations();
+  const stHtml = ([id,nm,sb,ghost]) => {
+    const on = cur.at === id;
+    const cls = ['st', ghost ? 'ghost' : '', on ? 'on ' + cur.k : '', !on && seen.has(id) ? 'done' : ''].join(' ');
+    return `<div class="${cls}">${on ? '<span class="dot"></span>' : ''}<div class="nm">${nm}</div><div class="sb">${sb}</div></div>`;
+  };
+  const groups = [];
+  stn.forEach(x => { const g = groups[groups.length - 1]; if (g && g.p === x[4]) g.items.push(x); else groups.push({p:x[4], items:[x]}); });
+  $('a-chain').style.gridTemplateColumns = groups.map(g => `minmax(0,${g.items.length}fr)`).join(' ');
+  $('a-chain').innerHTML = groups.map(g => `<div class="zone z-${g.p}" style="--n:${g.items.length}"><div class="zl"><b>${PARTY[g.p][0]}</b><span>${PARTY[g.p][1]}</span></div><div class="zs">${g.items.map(stHtml).join('')}</div></div>`).join('');
+  const where = stn.find(x => x[0] === cur.at)[1];
+  $('a-now').className = 'now ' + cur.k;
+  $('a-now').innerHTML = `<div class="meta"><span>Stap ${A.i + 1} van ${A.n}</span><span>${cur.tm}</span><b>${where}</b>${cur.o ? OPEN : ''}</div><div class="ti">${cur.ti}</div><p>${cur.tx}</p>${stepRefs(cur.ti).length ? `<div class="refrow">Bronnen ${refs(stepRefs(cur.ti))}</div>` : ''}`;
+  $('a-steps').innerHTML = steps.map((x, j) =>
+    `<li tabindex="0" data-j="${j}" class="k-${x.k||'n'} ${j < A.i ? 'past' : j === A.i ? 'cur' : 'future'}"><span class="tm">${x.tm}</span><span>${x.ti}</span></li>`).join('');
+  $('a-count').textContent = A.i === A.n - 1 ? 'Einde van dit scenario' : '';
+  $('a-prev').disabled = A.i === 0;
+  $('a-next').disabled = A.i === A.n - 1;
+  $('a-facts').innerHTML = facts();
+}
+function stopPlay(){ clearInterval(A.timer); A.timer = null; $('a-play').textContent = 'Afspelen'; }
+$('a-steps').addEventListener('click', e => { const li = e.target.closest('li'); if (li) { stopPlay(); A.i = +li.dataset.j; renderA(); } });
+$('a-steps').addEventListener('keydown', e => { if (e.key === 'Enter') { const li = e.target.closest('li'); if (li) { A.i = +li.dataset.j; renderA(); } } });
+$('a-prev').onclick = () => { stopPlay(); A.i = Math.max(0, A.i - 1); renderA(); };
+$('a-next').onclick = () => { stopPlay(); A.i = Math.min(A.n - 1, A.i + 1); renderA(); };
+$('a-reset').onclick = () => { stopPlay(); A.i = 0; renderA(); };
+$('a-play').onclick = () => {
+  if (A.timer) return stopPlay();
+  if (A.i >= A.n - 1) A.i = 0;
+  renderA(); $('a-play').textContent = 'Pauze';
+  A.timer = setInterval(() => { if (A.i >= A.n - 1) return stopPlay(); A.i++; renderA(); }, 2600);
+};
+addEventListener('keydown', e => {
+  if ($('v-keten').hidden || e.target.closest('input,select,textarea')) return;
+  if (e.key === 'ArrowRight') $('a-next').click();
+  if (e.key === 'ArrowLeft') $('a-prev').click();
+});
+
+/* ---------- B: leverancier ---------- */
+const B = {s:'goed'};
+const B_TIMES = ['0 seconden','5 seconden','1 minuut','3 uur','de volgende dag'];
+const B_OPTS = [['goed','Beschikking zonder fouten'],['afwijkend','Afwijkende levering'],['storing','Storing bij de LV']];
+const B_EV = {goed:'Nemen van een WOZ-beschikking', afwijkend:'Doen van uitspraak bezwaar en beroep', storing:'Nemen van een WOZ-beschikking'};
+const x = (s,k,d) => ({s,k,d});
+const B_DATA = {
+  old: {
+    goed: [x('Aangeboden aan MSH','wait','De applicatie heeft het bericht aan de MSH overgedragen.'), x('Ontvangst bevestigd (technisch)','wait','Acknowledgement van de MSH van de LV, als de koppeling die doorgeeft: technische ontvangst, geen verwerking.'), x('Geen foutmelding','wait','De LV heeft het bericht al verwerkt, maar dat weet de applicatie nog niet: geen bericht is goed bericht.'), x('Geen foutmelding','wait','Nog binnen de termijn. Verwerkt en melding niet aangekomen zijn niet van elkaar te onderscheiden.'), x('Aangenomen als verwerkt','ok','Zekerheid omdat er binnen de termijn geen foutmelding kwam. Zo verloopt het bij het overgrote deel van de berichten.')],
+    afwijkend: [x('Aangeboden aan MSH','wait','Overgedragen. De oude situatie in de wijzigkennisgeving (412.000) sluit niet aan op de LV, maar dat weet de applicatie niet.'), x('Ontvangst bevestigd (technisch)','wait','Technische ontvangst bevestigd.'), x('Geen foutmelding','wait','De LV heeft het bericht al afgekeurd; de melding is onderweg via de MSH.'), x('Foutmelding ontvangen','err','Binnengekomen via de MSH-beheerder. Koppelen aan het verzonden bericht lukt niet altijd.'), x('Synchronisatie nodig','err','Volledige historie opnieuw aanleveren. Tot dan worden vervolgberichten over dit object ook afgekeurd.')],
+    storing: [x('Aangeboden aan MSH','wait','Overgedragen. De LV is niet bereikbaar; de MSH vangt dat op.'), x('Aangeboden aan MSH','wait','De MSH bewaart en herhaalt het bericht. De applicatie hoeft niets te doen.'), x('Aangeboden aan MSH','wait','Nog in de wachtrij van de MSH.'), x('Afgeleverd na herstel','wait','De MSH heeft het bericht na herstel afgeleverd; de LV verwerkt het uit haar eigen wachtrij. Duurde de storing langer dan de herhaalpogingen uit de CPA, dan volgt een foutmelding en moet het bericht opnieuw.'), x('Aangenomen als verwerkt','ok','De meeste berichten worden na herstel gewoon verwerkt. Afkeur op volgorde kan alleen bij meerdere gebeurtenissen kort na elkaar voor hetzelfde object.')]
+  },
+  nw: {
+    goed: [x('Vastgelegd (2xx)','ok','Antwoord op dezelfde aanroep. Levering L-2027-000123 staat op de stapel.'), null, null, null, null],
+    afwijkend: [x('Vastgelegd (2xx)','ok','Alleen de nieuwe waarde (395.000) geleverd; er is geen oude situatie om op af te keuren. De LV heeft de nieuwe toestand wel gecontroleerd op gebruikbaarheid.'), null, null, x('Vastgelegd (2xx)','ok','Er komt geen foutmelding meer: het resultaat stond al in het antwoord. Ziet een afnemer later een inhoudelijke afwijking, dan volgt een terugmelding.'), null],
+    storing: [x('In lokale wachtrij','wait','503 met Retry-After: 2 uur. De applicatie buffert zelf; het werkproces loopt door. 503 en Retry-After zijn HTTP-standaard (RFC 9110).'), null, null, x('Vastgelegd (2xx)','ok','Na de Retry-After opnieuw aangeboden, in eigen volgorde en tempo.'), null]
+  }
+};
+function bAt(side, i){ const a = B_DATA[side][B.s]; while (i > 0 && !a[i]) i--; return a[i]; }
+function bTable(side, cur){
+  const ok = side === 'old' ? 'Aangenomen als verwerkt' : 'Vastgelegd (2xx)';
+  const rows = [['0599 0001 2233','Ontstaan WOZ-object'],['0599 0001 4410','Nemen van een WOZ-beschikking']];
+  return `<thead><tr><th>WOZ-object</th><th>Gebeurtenis</th><th>Status</th></tr></thead><tbody>
+    <tr class="focus"><td>0599 0004 4110</td><td>${B_EV[B.s]}</td><td><span class="status s-${cur.k}">${cur.s}</span></td></tr>
+    ${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="status s-ok">${ok}</span></td></tr>`).join('')}</tbody>`;
+}
+const BUILD = [
+  ['gone','vervalt','MSH als verplicht component, CPA-beheer en het koppelen van asynchrone foutmeldingen','richting 2',0,'DK-REST ADV-SYN'],
+  ['gone','vervalt','Oud-nieuw paren; historie in strikte volgorde opnieuw aanleveren. Een nieuwe levering is het normale bijstelmechanisme.','richting 1',0,'ADV-LO'],
+  ['new','nieuw','Berichten opbouwen volgens een nog op te stellen WOZ-standaard die StUF-WOZ vervangt: mutatiemodel, bitemporele aanlevering, datamodel, strakker afgebakende gebeurtenistypen','beide',1],
+  ['new','nieuw','Lokale wachtrij, herhalen en een Idempotency-Key','richting 2',1,'IDEMP'],
+  ['new','nieuw','429 en 503 met Retry-After volgen en het verzendtempo dempen. De statuscodes zijn HTTP-standaard; welke limietheaders de LV gebruikt, is nog af te spreken.','richting 2',1,'RFC6585 RFC9110 RATEL'],
+  ['new','nieuw','Correctie als eigen gebeurtenistype; wijziging en correctie moeten eerst scherper worden gedefinieerd','richting 1',1,'ADV-LO'],
+  ['new','nieuw','FSC: contract met de LV via de Directory, in plaats van CPA\'s','richting 2',0,'FSC DK-REST'],
+  ['keep','blijft','PKIoverheid-certificaten, nu voor tweezijdige TLS','richting 2',0,'PKIO DK-REST'],
+  ['keep','blijft','Uitbesteden van beheer of een tussencomponent mag. Minimumeisen zodat een afwijzing bij de bronhouder komt, zijn denkbaar.','richting 2'],
+  ['new','zwaarder','Terugmeldingen ontvangen en verwerken. De faciliteit bestaat al, wordt belangrijker en moet sterker.','richting 1'],
+  ['new','tijdelijk','In de overgang twee koppelvlakken naast elkaar','beide']
+];
+$('b-build').innerHTML = BUILD.map(([c,l,t,r,o,k]) => `<li><span class="tag ${c}">${l}</span><span>${t}</span><span class="x"><span class="tag r">${r}</span>${o ? OPEN : ''}${k ? refs(k) : ''}</span></li>`).join('');
+function renderB(){
+  seg($('b-s'), B_OPTS, B.s, v => { B.s = v; renderB(); });
+  const i = +$('b-time').value;
+  $('b-tl').textContent = B_TIMES[i];
+  const o = bAt('old', i), n = bAt('nw', i);
+  $('b-old').innerHTML = bTable('old', o); $('b-oldd').textContent = o.d;
+  $('b-new').innerHTML = bTable('nw', n); $('b-newd').textContent = n.d;
+}
+$('b-time').addEventListener('input', renderB);
+
+/* ---------- C: stapel ---------- */
+const C = {p:'bd'};
+const START = new Date(2027, 0, 15);
+const LEV = [
+  {d:new Date(2027,1,3,10,14), ty:'Nemen van een WOZ-beschikking', w:412000, src:'Dienstbericht "Nemen van een WOZ-beschikking": waarde 412.000'},
+  {d:new Date(2027,2,18,15,2), ty:'Uitspraak bezwaar', w:359000, src:'Dienstbericht "Doen van uitspraak bezwaar en beroep": oud 412.000, nieuw 359.000', note:'In de uitspraak stond 395.000; bij het registreren is 359.000 ingevoerd'},
+  {d:new Date(2027,3,9,9,40), ty:'Correctie', w:395000, corr:true, src:'Synchronisatiebericht: volledige historie, zonder gebeurtenis', note:'Herstel van de invoerfout. Definitie van correctie nog af te spreken'},
+  {d:new Date(2027,9,27,11,25), ty:'Uitspraak beroep', w:388000, src:'Dienstbericht "Doen van uitspraak bezwaar en beroep": oud 395.000, nieuw 388.000'}
+];
+const eur = n => '€ ' + n.toLocaleString('nl-NL');
+const fd = d => d.toLocaleDateString('nl-NL', {day:'numeric', month:'long'});
+const fdt = d => fd(d) + ' ' + d.toLocaleTimeString('nl-NL', {hour:'2-digit', minute:'2-digit'});
+const P_OPTS = [['bd','Belastingdienst'],['ws','Waterschap'],['bh','Bronhouder']];
+function renderC(){
+  seg($('c-p'), P_OPTS, C.p, v => { C.p = v; renderC(); });
+  const T = new Date(START.getTime() + (+$('c-time').value) * 864e5);
+  T.setHours(23, 59);
+  $('c-tl').textContent = fd(T) + ' 2027';
+  const known = LEV.filter(l => l.d <= T), last = known[known.length - 1];
+  $('c-stack').innerHTML = LEV.slice().reverse().map(l => {
+    const cls = ['lev', l.d > T ? 'later' : '', l === last ? 'counts' : '', l.corr ? 'corr' : ''].join(' ');
+    return `<div class="${cls}"><span class="ty">${l.ty}</span><span class="wa">${eur(l.w)}</span><span class="rg">Vastgelegd door de LV ${fdt(l.d)}${l.note ? '. ' + l.note : ''}${l.d > T ? '. Op T nog niet bekend' : l === last ? '. Telt op T' : ''}</span></div>`;
+  }).join('');
+  let ans;
+  if (!last) ans = `<div>Op ${fd(T)} had de LV nog geen levering voor dit object en dit jaar.</div>`;
+  else if (C.p === 'bd') ans = `<div>Wat de LV op ${fd(T)} wist over de waarde voor 2027</div><div class="big">${eur(last.w)}</div><div class="sub">Uit "${last.ty}", vastgelegd ${fdt(last.d)}. Dezelfde vraag met dezelfde beschouwingsmomenten geeft hetzelfde antwoord, zolang de afleiding niet is gewijzigd.</div>`;
+  else if (C.p === 'ws') ans = `<div>Projectie waterschap, stand ${fd(T)}</div><div class="big">${eur(last.w)}</div><div class="sub">Binnen wat het waterschap mag ontvangen. Nieuw is filteren op wat inhoudelijk wijzigde; gebouwd of ongebouwd en sluimerende objecten blijven erin, zoals nu.</div>`;
+  else ans = `<div>Wat de LV van deze gemeente heeft vastgelegd tot ${fd(T)}</div><div class="big">${known.length} ${known.length === 1 ? 'levering' : 'leveringen'}</div><div class="sub">Laatste: "${last.ty}" op ${fdt(last.d)}. Zo ziet de bronhouder of LV en gemeente overeenstemmen.</div>`;
+  $('c-newans').innerHTML = ans;
+  const now = LEV[LEV.length - 1];
+  const old = C.p === 'bd'
+    ? ['no', `De LV kan antwoorden volgens de tijdlijn van de gemeente, maar legt niet vast wanneer zij zelf iets wist. "Wat wist de LV op ${fd(T)}?" beantwoordt de Belastingdienst daarom met een eigen administratie.`]
+    : C.p === 'ws'
+    ? ['neutral', 'Werkt: het waterschap krijgt bronberichten, gefilterd per afnemertype en gebied, inclusief gebouwd of ongebouwd en sluimerende objecten. Het leidt zelf af wat er inhoudelijk veranderde; bij herstelacties komen ook berichten zonder nieuwe informatie.']
+    : ['neutral', 'De gemeente kan terugbevragen wat er in de LV staat, volgens haar eigen tijdlijn. Een afgekeurd bericht maakt verschil tussen gemeente en LV totdat het is hersteld.'];
+  $('c-oldans').className = 'answer ' + old[0];
+  $('c-oldans').textContent = old[1];
+  $('c-oldtab').innerHTML = `<thead><tr><th>Gegeven</th><th>Waarde</th><th>Toelichting</th></tr></thead><tbody>
+    <tr><td>WOZ-waarde</td><td style="white-space:nowrap">${eur(now.w)}</td><td>geldt voor beschikkingsjaar 2027</td></tr>
+    <tr><td>Waardepeildatum</td><td style="white-space:nowrap">1 jan 2026</td><td>moment waarnaar is getaxeerd, geen begin van geldigheid</td></tr>
+    <tr><td>Formele historie</td><td>tijdlijn gemeente</td><td>gereconstrueerd uit berichten</td></tr></tbody>`;
+  $('c-inboxwrap').hidden = C.p === 'bh';
+  $('c-inboxh').textContent = `Ontvangen door de ${C.p === 'bd' ? 'Belastingdienst' : 'waterschap'} tot T`;
+  $('c-inbox').innerHTML = known.map(l => `<div class="msg"><b>${fd(l.d)}</b>${l.src}${l.corr ? '. Correctie of wijziging? Zelf afleiden.' : ''}</div>`).join('') || '<div class="msg">Nog niets ontvangen.</div>';
+}
+$('c-time').addEventListener('input', renderC);
+
+/* ---------- D: verschuiving ---------- */
+const ACT = ['WOZ-applicatie','MSH of tussenpartij','LV-WOZ','Afnemer'];
+/* [taak, as, huidig, nieuw, notitie bij nieuw, ebMS3-variant, notitie ebMS3] */
+const TASKS = [
+  ['Betrouwbare aflevering en herhalen','t',[1,'MSH-protocol'],[0,'Idempotency-Key'],'Asynchroniteit komt onder de bronhouder te liggen. Het gedrag is nog af te spreken in het koppelvlak.'],
+  ['Bufferen als de LV onbeschikbaar is','t',[1,'MSH buffert'],[0,'eigen wachtrij'],'Nieuw werk voor leveranciers, vooral bij kleine bronhouders. Een gedeeld of uitbesteed component mag.'],
+  ['Verzendtempo bij overbelasting','t',[1,'vast herhaalschema'],[0,'429, Retry-After'],'Nu herhaalt de MSH met het aantal pogingen en de wachttijd uit de CPA (Retries, RetryInterval); het tempo past zich niet aan de LV aan. Straks maakt de LV limieten per aansluiting bekend; welke headers is nog af te spreken.'],
+  ['Zekerheid over verwerking','t',[0,'termijn afwachten'],[0,'HTTP-antwoord'],'Zelfde partij, ander karakter: direct in plaats van impliciet.'],
+  ['Foutmeldingen ontvangen en koppelen','t',[1,'via MSH'],[0,'in het antwoord'],'Nu 100.000 tot 200.000 per maand, bij circa 10 miljoen beschikkingen in de piek. Een deel komt uit identificatie en blijft.'],
+  ['Koppeling en vertrouwen beheren','t',[1,'340 CPA’s'],[0,'FSC-contract'],'Contracten tussen organisaties via een Directory, in plaats van bilaterale CPA’s.',[1,'PModes'],'PModes per partij: minder bilaterale coördinatie dan CPA’s.'],
+  ['Piek verwerken','t',[2,'wachtrij'],[2,'realtime'],'Synchroon vraagt dat de LV de piek direct verwerkt en iedere bevestigde levering behoudt. Nieuwe last voor de LV.'],
+  ['Afkeur bij aanlevering','c',[2,'oud en nieuw'],[2,'nieuwe toestand'],'Afkeur op de oude situatie vervalt. Afkeur waar de LV niet kan verstrekken en de controle op gebruikbaarheid blijven; de meeste huidige afkeurgronden gaan over de nieuwe toestand.'],
+  ['Bewaken van inhoudelijke kwaliteit','c',[2,'via afkeur LV'],[0,'bronhouder'],'De verantwoordelijkheid lag al bij de bronhouder; nu volgt de uitvoering. Afwijkingen komen achteraf via terugmelding.'],
+  ['Afwijkingen signaleren','c',[3,'beperkt'],[3,'terugmelden'],'De terugmeldfaciliteit bestaat al, maar wordt zwaarder belast. Versterking is randvoorwaarde.'],
+  ['Formele historie: wat wist de LV?','c',[3,'zelf bijhouden'],[2,'eigen tijdlijn'],'De Belastingdienst reconstrueert dit nu zelf. De LV reconstrueert de tijdlijn van de bronhouder niet meer.'],
+  ['Interpretatie doorgeven','c',[3,'elke afnemer'],[2,'LV, eenmalig'],'De LV interpreteert nu al, maar stuurt het bronbericht door. Straks geeft zij het resultaat mee als projectie.'],
+  ['Wat afnemers krijgen','c',[2,'bronbericht'],[2,'projecties'],'Welke projecties er zijn en wanneer ze bijgewerkt zijn, spreken LV en afnemers af. Nieuwe last voor de LV.'],
+  ['Historie in volgorde opnieuw aanleveren','c',[0,'synchronisatie'],[0,'vervalt',1],'Een nieuwe levering is het normale bijstelmechanisme; strikte sortering vervalt.']
+];
+/* bronnen per taak in de nieuwe situatie (index gelijk aan TASKS), plus ebMS3-variant */
+const TASK_REFS = ['IDEMP ADV-SYN','','RFC6585 RFC9110 RATEL EBMS2','RFC9110','ADR-PD RFC9457','FSC DK-REST','ADV-CAP','ADV-LO','ADV-LO','ADV-LO','ADV-BM','ADV-LO','ADV-BM','ADV-LO'];
+const TASK_REFS_E3 = {5:'AS4'};
+function renderD(){
+  seg($('d-t'), T_OPTS, S.t, v => { S.t = v; A.i = 0; renderAll(); });
+  seg($('d-c'), C_OPTS, S.c, v => { S.c = v; A.i = 0; renderAll(); });
+  banner($('d-banner'));
+  const rest = S.t === 'rest', e3 = S.t === 'ebms3', lo = S.c === 'lo';
+  const head = `<div class="srow head"><div></div><div><div class="bands"><span class="z-bh" style="--s:2">Bronhouder</span><span class="z-lv">Kadaster</span><span class="z-af">Afnemers</span></div><div class="slots">${ACT.map((a, i) => `<span class="${i === 1 && rest ? 'off' : ''}">${i === 1 && rest ? 'Tussenpartij, optioneel' : a}</span>`).join('')}</div></div></div>`;
+  const wrap = $('d-shift');
+  if (!wrap.children.length) wrap.innerHTML = head + TASKS.map((t, j) => `<div class="srow"><div class="tn">${t[0]}<span class="ax">${t[1] === 't' ? 'transport' : 'inhoud'}</span><span class="nt"></span></div><div class="track"><div class="chip from" id="from${j}"></div><div class="chip" id="chip${j}"></div></div></div>`).join('');
+  else wrap.firstElementChild.outerHTML = head;
+  TASKS.forEach((t, j) => {
+    let state = t[2], note = '', changed = false;
+    if (t[1] === 't' && rest) { state = t[3]; note = t[4]; changed = true; }
+    else if (t[1] === 't' && e3 && t[5]) { state = t[5]; note = t[6]; changed = true; }
+    else if (t[1] === 'c' && lo) { state = t[3]; note = t[4]; changed = true; }
+    const [i, label, gone] = state;
+    const moved = changed && !gone && i !== t[2][0];
+    const el = $('chip' + j);
+    el.style.setProperty('--i', i);
+    el.textContent = label;
+    el.className = 'chip' + (gone ? ' gone' : moved ? ' moved' : changed ? ' reshaped' : '');
+    const fr = $('from' + j);
+    fr.style.setProperty('--i', t[2][0]);
+    fr.textContent = t[2][1];
+    fr.hidden = !moved;
+    const tr = !changed ? '' : (t[1] === 't' && e3 && !rest) ? (TASK_REFS_E3[j] || '') : TASK_REFS[j];
+    el.closest('.srow').querySelector('.nt').innerHTML = note + (note ? refs(tr) : '');
+  });
+}
+
+function renderAll(){ renderA(); renderB(); renderC(); renderD(); }
+renderAll(); route();
+const setHH = () => document.documentElement.style.setProperty('--hh', (matchMedia('(max-width:640px)').matches ? 0 : document.querySelector('header.top').offsetHeight) + 'px');
+setHH(); addEventListener('resize', setHH);
+}
+</script>
+</body>
+</html>
