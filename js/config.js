@@ -46,8 +46,8 @@ let respecConfig = {
   publishVersion: [],
 
   //-- Voor dit blok geldt: alleen als er eerdere versies zijn en altijd beide aan/uit!
-  previousPublishDate: "2026-09-02",
-  previousMaturity: "CV",
+  previousPublishDate: "2026-11-18",
+  previousMaturity: "VV",
 
   //-- Deze gebruiken we niet binnen Geonovum
   //prevVersion: "0.0.1",
